@@ -99,4 +99,30 @@ This shader emulates the functionality of photoshop layer blend modes such as Ov
 
 `Blend Sky`: Whether or not the sky should be included in the blending.
 
+## Color Correction
 
+This is a fully functional color corrector for correcting in HDR or LDR. Brighten, darken, saturate, filter, white balance, and accentuate colors in any way you want. Clone this effect to chain color corrections for desired results if needed.
+
+### Variables
+
+`HDR`: This toggles whether pixels can exceed their traditional maximum of `1.0` allowing for a wider range of color representation and accuracy.
+
+#### Color Correct
+
+`Exposure`: Exposure is multiplied with the color to simulate the amount of light entering the camera.
+
+`Temperature`: This value white balances the image to make colors warmer or cooler, negative values are cooler and positive values are warmer.
+
+`Tint`: This value tints the white balanced colors.
+
+`Contrast`: This adjusts the gain (slope) of the color, each color channel can be adjusted. Set a color to 0 if you want it to be always equal to `Linear Mid Point` aka monochromatic.
+
+`Linear Mid Point`: This adjusts the mid point of the contrast calculation, if the darkest pixel value is `0` and the brightest is `1`, then the midpoint would be `0.5` or half the `Exposure` value.
+
+`Brightness`: This value adds or subtracts to the individual color channels to accentuate specific colors or brighten/darken the image.
+
+`Color Filter`: This color is multiplied with every pixel to filter the image towards that color.
+
+`Color Filter Intensity`: This value is multiplied with `Color Filter` to allow for HDR color filtering, this also doubles as a secondary `Exposure` in functionality.
+
+`Saturation`: Adjusts the intensity of each color channel, 0 is desaturated and values that exceed 1 will result in more vibrant colors.
