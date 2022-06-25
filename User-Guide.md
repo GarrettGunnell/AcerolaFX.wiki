@@ -304,5 +304,11 @@ This emulates the aesthetics of a CRT television. Inspired by Loop Hero's CRT ef
 
 `Mask UI`: Whether or not the UI is affected.
 
+## AcerolaFXEnd
 
+This indicates the end of the AcerolaFX pipeline and is responsible for transferring the contents of the AcerolaFX buffer to the actual game's buffer.
+
+### Variables
+
+`Mask UI`: Whether or not to mask the UI, disable if wanting to dither or use the CRT effect on the UI.
 
