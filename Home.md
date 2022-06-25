@@ -14,7 +14,7 @@ Please refer to the [installation instructions](https://github.com/GarrettGunnel
 
 ## User Guide
 
-For information about every effect and how to use it, please refer to the user guide.
+For information about every effect and how to use it, please refer to the [user guide](https://github.com/GarrettGunnell/AcerolaFX/wiki/User-Guide).
 
 ## Frequently Asked Questions
 
