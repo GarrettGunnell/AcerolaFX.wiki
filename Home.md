@@ -1,1 +1,42 @@
-Welcome to the AcerolaFX wiki!
+Welcome to the **AcerolaFX** wiki - The fully modular and completely customizable HDR shader pipeline for Final Fantasy XIV
+
+<br>
+
+## What is AcerolaFX?
+
+AcerolaFX is a suite of shader effects for Final Fantasy XIV intended for both gameplay and gpose. AcerolaFX shaders are completely customizable and give you the freedom to create your own personal professional quality GShade preset. Control the ambient occlusion, saturation and contrast of each color channel, add photoshop blend modes and bloom or create your own custom filmic tone mapping curve with auto exposure to keep the game playable. Take advantage of HDR support to create incredibly high contrast, realistic renders. Several presets are provided for use designed by myself which you are free to use, or you can get creative and make what looks best for you!
+
+## Installation
+
+Please refer to the installation instructions.
+
+## User Guide
+
+For information about every effect and how to use it, please refer to the user guide.
+
+## Frequently Asked Questions
+
+### Are these shaders for gameplay or gpose?
+
+Both! Presets specially tuned and completely viable for general gameplay are provided. Every effect is designed to be completely customizable for absolute control over your gpose screenshots. Additionally, many effects specifically for gpose are included.
+
+### What is HDR?
+
+HDR stands for *High Dynamic Range* and means that color values can exceed their traditional limit, allowing for a greater range of colors during color correction calculations. Effects that utilize HDR are marked with an (HDR) tag in their tooltip.
+
+### Are these shaders compatible with other shaders?
+
+Unfortunately not. Due to the injected HDR pipeline, any shaders you wish to use with AcerolaFX are required to come before or after the `AcerolaFXStart` and `AcerolaFXEnd` shaders. I have gone to great lengths to try and include anything you could ever want with AcerolaFX shaders to reduce the dependence on other desired effects. If you have an effect request, let me know on [social media](https://twitter.com/Acerola_t)!
+
+### Are these shaders hard to run?
+
+Multiple quality presets are provided for differing performance benchmarks. The highest quality gameplay preset takes 5ms to run on my 1660 at 1920x1080 giving me an average fps of about 75 overall. I have a relatively average computer, so most people should be able to run the shaders without issues.
+
+### What are the desired Final Fantasy XIV graphics settings for these shaders?
+
+You should set gamma to 0 in display settings and manually adjust gamma in the `Gamma` shader effect, otherwise the shaders may be darker than intended. You should also disable Final Fantasy XIV's existing SSAO in the graphics settings, as a better SSAO effect is included with `AcerolaFX`. Lastly, you should adjust character lighting to preference if your character is visibly too dark. Make adjustments to shadow resolution if more performance is desired.
+
+### Do these shaders support 4K?
+
+Any resolutions higher than 1920x1080 may have worse performance. Much larger resolutions such as 4K are unsupported due to GPU thread count limitations. If there is somehow high demand for 4K shaders, I will make it happen.
+
