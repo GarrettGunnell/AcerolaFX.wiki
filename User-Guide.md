@@ -71,3 +71,32 @@ This is a copy of the `Color Correction` effect allowing you to color correct an
 `NUM_DOWNSCALES`: This is the amount of blurring done to the filtered bloom pixels, higher numbers will result in a blurrier bloom render up to a maximum of 8.
 
 `SAMPLE_SKY`: If set to `1` then the sky will be included when filtering pixels.
+
+## Blend
+
+This shader emulates the functionality of photoshop layer blend modes such as Overlay. You can blend a flat color or the render with itself to accentuate highlights, shadows, or both to create contrast.
+
+### Variables
+
+`Blend Mode`: This is the formula to be used when blending.
+* `No Blend`: This makes the effect do nothing.
+* `Add`: This linearly adds the color or render to itself to brighten the screen.
+* `Multiply`: This multiplies the color or render with itself to bring down darker colors.
+* `Screen`: This inversely multiplies the color or render with itself to bring up brighter colors.
+* `Overlay`: This applies `Multiply` to dark pixels and applies `Screen` to brighter pixels to accentuate contrast.
+* `Hard Light`: This is like `Overlay` except a bit harsher.
+* `Soft Light`: This is like `Overlay` except it is softer on brighter pixels so they do not get as bright.
+* `Color Dodge`: This very harshly brightens pixels to accentuate highlights.
+* `Color Burn`: This very harshly darkens pixels to accentuate shadows.
+* `Vivid Light`: This applies `Color Dodge` to dark pixels and `Color Burn` to light pixels to harshly accentuate contrast.
+* `Acerola Light`: A softer version of `Vivid Light` that crushes mid-tones.
+
+`Blend Color`: The color to be optionally blended with the image.
+
+`Use Color`: Enable if you want to blend with the color defined above instead of the image.
+
+`Blend Strength`: The strength of the blend, `0` means no blend, `1` means a full blend.
+
+`Blend Sky`: Whether or not the sky should be included in the blending.
+
+
