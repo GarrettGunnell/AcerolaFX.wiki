@@ -36,7 +36,7 @@ Multiple quality presets are provided for differing performance benchmarks. The 
 
 ### What are the desired Final Fantasy XIV graphics settings for these shaders?
 
-You should set gamma to 0 in display settings and manually adjust gamma in the `Gamma` shader effect, otherwise the shaders may be darker than intended. You should also disable Final Fantasy XIV's existing SSAO in the graphics settings, as a better SSAO effect is included with `AcerolaFX`. Lastly, you should adjust character lighting to preference if your character is visibly too dark. Make adjustments to shadow resolution if more performance is desired.
+You should set gamma to 0 in display settings and manually adjust gamma in the `Gamma` shader effect, otherwise the shaders may be darker than intended. You should also disable Final Fantasy XIV's existing SSAO in the graphics settings, as a better SSAO effect is included with `AcerolaFX_XeGTAO`. Lastly, you should adjust character lighting to preference if your character is visibly too dark. Make adjustments to shadow resolution if more performance is desired.
 
 ### Do these shaders support 4K?
 
