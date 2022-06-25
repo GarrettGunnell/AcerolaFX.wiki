@@ -1,4 +1,4 @@
-Welcome to the **AcerolaFX** wiki - The fully modular and completely customizable HDR shader pipeline for Final Fantasy XIV
+Welcome to the **AcerolaFX** wiki - The fully modular and completely customizable HDR GShade shader pipeline for Final Fantasy XIV
 
 <br>
 
@@ -18,9 +18,9 @@ For information about every effect and how to use it, please refer to the [user 
 
 ## Frequently Asked Questions
 
-### Will ReShade get me banned from Final Fantasy XIV?
+### Will ReShade/GShade get me banned from Final Fantasy XIV?
 
-No, the community team of Final Fantasy XIV has explicitly stated that ReShade is not against ToS and is not bannable.
+No, the community team of Final Fantasy XIV has explicitly stated that ReShade (and subsequently GShade) is not against ToS and is not bannable.
 
 ### Are these shaders for gameplay or gpose?
 
