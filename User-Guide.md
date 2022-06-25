@@ -126,3 +126,65 @@ This is a fully functional color corrector for correcting in HDR or LDR. Brighte
 `Color Filter Intensity`: This value is multiplied with `Color Filter` to allow for HDR color filtering, this also doubles as a secondary `Exposure` in functionality.
 
 `Saturation`: Adjusts the intensity of each color channel, 0 is desaturated and values that exceed 1 will result in more vibrant colors.
+
+## Auto Exposure
+
+Auto exposure is what makes the game playable in HDR, it prevents the screen from getting too bright or too dark and adjusts the exposure to compensate. Auto exposure works by generating a luminance histogram of the image and then calculating an average luminance from the histogram to use for exposure compensation. Low luminance averages will brighten and high luminance averages will darken.
+
+### Variables
+
+`Min Log Luminance`: This is the minimum histogram luminance value. Lower values of this will result in darker auto exposure.
+
+`Max Log Luminance`: This is the maximum histogram luminance value. Lower values of this will result in brighter auto exposure.
+
+#### Advanced Settings
+
+`Tau`: This controls how quickly the auto exposure adjusts to luminance changes.
+
+`Sensitivity Constant 1`: This is the first number in a ratio between itself and `Sensitivity Constant 2`. The greater the difference between these numbers, the darker the auto exposure.
+
+`Sensitivity Constant 2`: Same as above
+
+`Calibration Constant`: I'm not gonna lie I don't really know what this represents but higher values make the screen brighter and lower values make the screen darker.
+
+`Lens Attenuation`: This represents how much the lens reduces light that enters the camera, higher values mean brighter images.
+
+## Tonemapping
+
+Tonemapping is the conversion of HDR into LDR and is necessary in any HDR rendering pipeline. This conversion is achieved with several different tonemapping operators, all of which have different results.
+
+### Variables
+
+`Tonemapper`: The tonemapping operator to use.
+* `RGB Clamp`: This clamps any value that exceeds `1` to `1` without any real tonemapping.
+* `Hill ACES`: The default filmic curve of Unreal Engine, used in many AAA games for its ease of use.
+* `Narkowicz ACES`: An approximation of the above curve which is much brighter and vibrant. 
+* `Reinhard Extended`: A popular tonemapping operator that selectively color burns high value pixels based on a defined white point.
+* `Hable`: A completely customizable filmic tonemapping curve created by Naughty Dog for Uncharted 2.
+
+#### Reinhard Extended
+
+`White Point`: This represents the value of white in your HDR color space, it's okay to choose random values until you like one.
+
+#### Hable
+
+`Shoulder Strength`: The strength of the shoulder of the color curve, low strength will bring brighter colors down much more.
+
+`Linear Strength`: The length of the linear section between the shoulder and toe. Lower values will have higher contrast.
+
+`Linear Angle`: The slope of the linear section between the shoulder and toe.
+
+`Toe Strength`: The strength of the toe of the color curve, low strength will be less oppressive on dark colors.
+
+`Toe Numerator`: The numerator of the toe, the ratio of this with the `Toe Denominator` will control how the curve affects dark colors.
+
+`Toe Denominator`: Same as above.
+
+`Linear White Point`: The value of white in your HDR color space (e.g. if I make no corrections other than increasing exposure to 2 then white would now be `1 * 2` = `2`).
+
+#### Advanced Settings
+
+`Debug HDR`: Enable this to view which pixels exceed 1.
+
+
+
