@@ -24,6 +24,10 @@ This pipeline applies ambient occlusion, fog, bloom, a blend factor, color corre
 
 Continue reading for a description of each effect!
 
+## AcerolaFXStart
+
+This indicates the start of AcerolaFX shaders, it transfers the contents of the image into the buffer between the game and AcerolaFX shaders so that AcerolaFX shaders can work.
+
 ## Fog
 
 This is simple depth based fog which can be used to convey distance or tint distant objects. Fog is not recommended for gameplay as the fog color will not be realistic or good looking in all cases, but can make gpose shots look much nicer.
@@ -127,9 +131,17 @@ This is a fully functional color corrector for correcting in HDR or LDR. Brighte
 
 `Saturation`: Adjusts the intensity of each color channel, 0 is desaturated and values that exceed 1 will result in more vibrant colors.
 
+## Gamma
+
+Gamma corrects the image, gamma values between `0` and `1` will bring up dark colors while values greater than 1 will bring dark colors down.
+
+### Variables
+
+`Gamma`: The amount of gamma correction to be applied.
+
 ## Auto Exposure
 
-Auto exposure is what makes the game playable in HDR, it prevents the screen from getting too bright or too dark and adjusts the exposure to compensate. Auto exposure works by generating a luminance histogram of the image and then calculating an average luminance from the histogram to use for exposure compensation. Low luminance averages will brighten and high luminance averages will darken.
+Auto exposure is what makes the game playable in HDR, it prevents the screen from getting too bright or too dark and adjusts the exposure to compensate. Auto exposure works by generating a luminance histogram of the image and then calculating an average luminance from the histogram to use for exposure compensation. Low luminance averages will brighten and high luminance averages will darken. The warnings are normal and are a fault of GShade's compilation, they do not mean anything.
 
 ### Variables
 
@@ -185,6 +197,112 @@ Tonemapping is the conversion of HDR into LDR and is necessary in any HDR render
 #### Advanced Settings
 
 `Debug HDR`: Enable this to view which pixels exceed 1.
+
+## XeGTAO
+
+XeGTAO stands for Ground Truth Ambient Occlusion and is an approximation of ambient occlusion. It is currently the most modern screen space ambient occlusion approach based on Intel's open source version [here](https://github.com/GameTechDev/XeGTAO). It works by comparing depths of neighboring pixels to try and guess how visible a pixel is in any given scene and assigning it an occlusion term to later darken the colors. This effect is not cheap performance wise but has been optimized as much as realistically possible so more people can use it.
+
+### Variables
+
+#### SSAO Settings
+
+`Effect Radius`: The radius of the hemisphere sampling, will increase the size of ambient occlusion.
+
+`Radius Multiplier`: Multiplier constant for `Effect Radius`.
+
+`Falloff Range`: The range at which ambient occlusion falls off depth wise, far away pixels are less affected by XeGTAO.
+
+`Sample Distribution Power`: The power for noise values used for neighbor sampling, the higher the power the more crevices are detected by XeGTAO.
+
+`Thin Occluder Compensation`: The compensation for thin objects in scenes that should be occluding pixels.
+
+`Slope Compensation`: Slopes sometimes get darkened for no reason, this compensates for that.
+
+`Final Value Power`: The exponent on the final occlusion term generated, a higher power results in darker ambient occlusion.
+
+#### Blur Settings
+
+`SigmaD`: The size of the bilateral filter kernel, also known as how many neighboring pixels are sampled for the blur. High values increase performance cost greatly.
+
+`SigmaR`: How much the ambient occlusion is blurred, higher values blur more.
+
+### Preprocessor Directives
+
+`DEBUG_SSAO`: Set to `1` if you want to see the ambient occlusion.
+
+`SLICE_COUNT`: Number of noise slices to use during sampling. Higher values increase performance cost greatly up to a maximum of `9` which is max quality.
+
+`STEPS_PER_SLICE`: The number of samples per slice of noise, Higher values increase performance cost greatly up to a maximum of `3` which is max quality.
+
+## Adaptive Sharpness
+
+This sharpness filter is from AMD and is known as [Contrast Adaptive Sharpness](https://github.com/GPUOpen-Effects/FidelityFX-CAS). It adaptively sharpens the image based on contrast to reduce noise and maximize perceived texture detail.
+
+### Variables
+
+`Sharpness`: The amount of sharpness applied to the image, `0` is no sharpness, `1` is maximum sharpness.
+
+#### Advanced Settings
+
+`Sharpness Falloff`: Similar to `Fog` this depth filters the sharpness so that distant objects are not sharpened.
+
+`Falloff Offset`: The distance at which sharpness begins to falloff.
+
+## Depth Of Field
+
+Adjust the focus of the game camera to accentuate specific objects or give a slight blur to everything for a comforting aesthetic. The warning is normal and does not affect function.
+
+### Variables
+
+`Focus Distance`: The distance of the focus plane, objects at this distance will be in focus.
+
+`Focus Range`: The range of objects around that distance that will be in focus.
+
+`Bokeh Size`: The size of the blur radius.
+
+`Bokeh Sample Offset`: The offset between pixel samples during blurring.
+
+## Dither
+
+Dithering is a form of selectively applied noise that eliminates color banding and compresses the color palette of the image into a defined amount of allowed colors. Dithering is commonly used for pixel art or retro aesthetics.
+
+### Variables
+
+`Spread`: The gradient spread of the color between allowed colors.
+
+`Red Color Count`: The amount of allowed values in the red color channel. For example, if the amount is 2 then a color will either be 100% red or black.
+
+`Blue Color Count`: The amount of allowed values in the blue color channel, see above for example.
+
+`Green Color Count`: The amount of allowed values in the green color channel, see above for example.
+
+This means that the amount of allowed colors in a dithered image is the product of the allowed values per channel. For example, if every count per channel is 2, then the number of colors is `2` * `2` * `2` = `8`. Black, white, blue, red, green, yellow, purple, cyan.
+
+`Bayer Level`: The bayer matrix used to apply the noise.
+
+`Mask UI`: Whether to dither the UI or not.
+
+### Preprocessor Directives
+
+`DOWNSCALE_FACTOR`: This controls how large the dithered pixels are by a factor of 2. A `DOWNSCALE_FACTOR` of `0` will result in no downscaling since `2 ^ 0` = `1` while a `DOWNSCALE_FACTOR` of `1` will double the size of the pixels.
+
+## CRT
+
+This emulates the aesthetics of a CRT television. Inspired by Loop Hero's CRT effect.
+
+### Variables
+
+`Curvature`: The amount by which the edges of the screen are curved.
+
+`Vignette Width`: The width of the vignette at the edges of the screen.
+
+`Line Size`: The size of the CRT lines.
+
+`Line Strength`: How bright the CRT lines are, functions like exposure.
+
+`Brightness Adjust`: Brightens or darkens the pixels to compensate for `Line Strength`.
+
+`Mask UI`: Whether or not the UI is affected.
 
 
 
