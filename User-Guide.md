@@ -26,7 +26,7 @@ Continue reading for a description of each effect!
 
 ## Fog
 
-This is simple depth based fog which can be used to convey distance or tint distant objects.
+This is simple depth based fog which can be used to convey distance or tint distant objects. Fog is not recommended for gameplay as the fog color will not be realistic or good looking in all cases, but can make gpose shots look much nicer.
 
 ### Variables
 
@@ -43,3 +43,31 @@ This is simple depth based fog which can be used to convey distance or tint dist
 #### Advanced Settings
 
 `Camera Z Projection`: This value represents the maximum depth of the camera and will visibly change fog depth.
+
+## Bloom
+
+Bloom is a cinematic effect for simulating light overwhelming the camera. Bright pixels are isolated, blurred, and then added back to the screen to accentuate lights and other highlights. Bloom is not recommended for gameplay since the game already has bloom, additionally it's very difficult to find settings that look good for general gameplay without producing tons of artifacts. Keep it for gpose!
+
+### Variables
+
+`Threshold`: This is the luminance threshold for pixels to be considered bright enough to be bloomed. A higher value means pixels must be very bright to be bloomed.
+
+`Soft Threshold`: This is the soft threshold for the luminance curve, a higher value softens the threshold and allows more pixels through the pre-filtering.
+
+#### Advanced Settings
+
+`Down Sample Delta`: This is the offset for pixel coordinates when down sampling the bloom render during blurring, extreme values may result in interesting effects.
+
+`Up Sample Delta`: This is the offset for pixel coordinates when up sampling the bloom render during blurring, extreme values may result in interesting effects.
+
+#### Color Correction
+
+This is a copy of the `Color Correction` effect allowing you to color correct and make modifications to the filtered bloom render before it is blended back into the screen. You may also change the method by which the bloom is blended similar to the `Blend` shader effect.
+
+### Preprocessor Directives
+
+`DEBUG_BLOOM`: Set this to `1` if you would like to see the bloom that is being applied to the screen.
+
+`NUM_DOWNSCALES`: This is the amount of blurring done to the filtered bloom pixels, higher numbers will result in a blurrier bloom render up to a maximum of 8.
+
+`SAMPLE_SKY`: If set to `1` then the sky will be included when filtering pixels.
