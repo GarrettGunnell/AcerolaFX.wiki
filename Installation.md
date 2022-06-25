@@ -36,6 +36,8 @@ Next, start the game! You should see a GShade overlay telling you to press Shift
 
 Once you select a preset, the visuals of the game should be much better (or not if you think my shaders look bad I guess). If the visuals did not change, there was probably a compilation error from following the instructions wrong. Check out the Log tab to see the error and fix it.
 
+## Adjust Graphics Settings
+
+Final Fantasy XIV's graphics settings can interfere with the appearance of AcerolaFX shaders. Make sure you go into the game's `System Configuration` and underneath `Display Settings` set `Full Screen Mode Gamma Correction` to `0` and adjust `Character Lighting` to personal preference. Lastly, go into `Graphics Settings` and disable `Screen Space Ambient Occlusion` so that it doesn't clash with the the `XeGTAO` AcerolaFX shader.
+
 You're all set to play Final Fantasy XIV with AcerolaFX presets! If you'd like to learn the specifics of each shader effect for gposing, be sure to read the [user guide](https://github.com/GarrettGunnell/AcerolaFX/wiki/User-Guide)!
-
-
