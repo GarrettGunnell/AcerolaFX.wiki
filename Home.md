@@ -10,7 +10,7 @@ AcerolaFX is a suite of shader effects for Final Fantasy XIV intended for both g
 
 ## Installation
 
-Please refer to the installation instructions.
+Please refer to the [installation instructions](https://github.com/GarrettGunnell/AcerolaFX/wiki/Installation).
 
 ## User Guide
 
