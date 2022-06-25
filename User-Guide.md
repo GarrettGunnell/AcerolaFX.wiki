@@ -1,1 +1,45 @@
-User guide
+Welcome to the **AcerolaFX** user guide! Here you will find a detailed description of each effect and what each setting does.
+
+If you are unfamiliar with GShade, you can customize shader effect options by bringing up the overlay and messing with the numbers in the bottom left. <br>
+
+![GShade](https://user-images.githubusercontent.com/32238555/175761527-2b0cf276-594a-4910-bf61-4fe825a560ca.png)
+
+Many of the AcerolaFX options are boxes that can be clicked and dragged to smoothly change values. You can double click these boxes to input a specific number if you want, and you can right click the box to reset the value back to its default which is very useful for quickly comparing different values. Additionally, you can click and drag the shader effects themselves around to change the order in which they execute (order matters) or enable/disable effects to your liking.
+
+## AcerolaFX Basics
+
+The AcerolaFX shaders operate on an injected HDR buffer which lies inbetween the GShade buffer and the AcerolaFX shaders, this is why the shaders are incompatible with GShade effects written by other authors because they write to different output textures. This limitation means that all AcerolaFX shaders must go inbetween the `AcerolaFXStart` effect and the `AcerolaFXEnd` effect, as these shaders are responsible for inputting and outputting the proper buffers. The tradeoff is a completely legitimate HDR pipeline in which high dynamic range pixel values are genuinely preserved between shader passes and not faked like with other GShade effects. 
+
+With AcerolaFX, every single effect is completely modular and can be combined in different ways to create different render pipelines. Effects can be optionally cloned and reused to further stylize or make advanced combinations.
+
+An example AcerolaFX pipeline looks like so: <br>
+![pipeline1](https://user-images.githubusercontent.com/32238555/175762348-5d18ebb4-ca9a-4b46-a15e-bb39adc02094.png)
+
+This pipeline will apply fog, then color correct, and then gamma correct. This pipeline is optionally LDR, if you disable HDR for the color corrector. You can see the result of this pipeline [here](https://imgsli.com/MTE0MDU3).
+
+A more advanced pipeline looks like so: <br>
+![pipeline2](https://user-images.githubusercontent.com/32238555/175762879-ec4cf1eb-3a56-4286-bda6-a00ca7905f54.png)
+
+This pipeline applies ambient occlusion, fog, bloom, a blend factor, color correction in HDR, auto exposure and tone mapping to bring the colors back to LDR, color correction in LDR, another blend factor, adaptive sharpness, depth of field, a dither to reduce the color palette, another color correction for the dither, then 2 sharpness passes to accentuate dithered pixel borders, then gamma correction to darken shadows. You can see the result of this pipeline [here](https://imgsli.com/MTE0MDU2). This is over stylized for the sake of demonstration, but I hope it shows the power of AcerolaFX.
+
+Continue reading for a description of each effect!
+
+## Fog
+
+This is simple depth based fog which can be used to convey distance or tint distant objects.
+
+### Variables
+
+`Fog Color`: This is the color of the fog
+
+`Fog Factor Mode`: This is the method by which fog is calculated
+* `Exp`: This mode calculates the fog with a soft curve and never reaches full opacity.
+* `Exp2`: This mode calculates the fog with a harsh curve and reaches full opacity if dense enough.
+
+`Fog Density`: The density of the fog. Lower the value to reduce the strength of the fog or increase to max to create interesting flat colors in the distance.
+
+`Fog Offset`: This offsets the point at which fog becomes applied, if you want the fog to be further out then increase this.
+
+#### Advanced Settings
+
+`Camera Z Projection`: This value represents the maximum depth of the camera and will visibly change fog depth.
