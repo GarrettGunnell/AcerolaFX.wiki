@@ -2,7 +2,7 @@ Welcome to the **AcerolaFX** wiki - The fully modular and completely customizabl
 
 <br>
 
-![Banner](https://i.imgur.com/yIKXugT.png) <br>
+![Banner](https://i.imgur.com/WJMqMll.png) <br>
 
 ## What is AcerolaFX?
 
