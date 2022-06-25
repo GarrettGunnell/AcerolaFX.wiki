@@ -34,7 +34,7 @@ Next, start the game! You should see a GShade overlay telling you to press Shift
 
 ![gshade overlay](https://user-images.githubusercontent.com/32238555/175761346-f0b48556-eb1c-4e85-a690-5bf6dac5e011.png)
 
-Once you select a preset, the visuals of the game should much better. If not, there was probably a compilation error from following the instructions wrong. Check out the Log tab to see the error and fix it.
+Once you select a preset, the visuals of the game should be much better (or not if you think my shaders look bad I guess). If the visuals did not change, there was probably a compilation error from following the instructions wrong. Check out the Log tab to see the error and fix it.
 
 You're all set to play Final Fantasy XIV with AcerolaFX presets! If you'd like to learn the specifics of each shader effect for gposing, be sure to read the [user guide](https://github.com/GarrettGunnell/AcerolaFX/wiki/User-Guide)!
 
