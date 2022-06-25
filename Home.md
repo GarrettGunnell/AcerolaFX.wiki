@@ -54,4 +54,7 @@ Yes*
 
 *this statement is not legally binding
 
+## Support
+
+Feel free to contact me on [twitter](https://www.twitter.com/Acerola_t) or [discord](https://discord.gg/YUkvwhSZ2x) if you need help with the shaders.
 
