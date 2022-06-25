@@ -18,6 +18,10 @@ For information about every effect and how to use it, please refer to the [user 
 
 ## Frequently Asked Questions
 
+### Will ReShade get me banned from Final Fantasy XIV?
+
+No, the community team of Final Fantasy XIV has explicitly stated that ReShade is not against ToS and is not bannable.
+
 ### Are these shaders for gameplay or gpose?
 
 Both! Presets specially tuned and completely viable for general gameplay are provided. Every effect is designed to be completely customizable for absolute control over your gpose screenshots. Additionally, many effects specifically for gpose are included.
