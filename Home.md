@@ -1,4 +1,4 @@
-Welcome to the **AcerolaFX** wiki - The fully modular and completely customizable HDR GShade shader pipeline for Final Fantasy XIV
+Welcome to the **AcerolaFX** wiki - The fully modular and completely customizable HDR shader pipeline for Final Fantasy XIV
 
 <br>
 
