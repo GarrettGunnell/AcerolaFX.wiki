@@ -28,6 +28,10 @@ No, the community team of Final Fantasy XIV has explicitly stated that ReShade (
 
 Both! Presets specially tuned and completely viable for general gameplay are provided. Every effect is designed to be completely customizable for absolute control over your gpose screenshots. Additionally, many effects specifically for gpose are included.
 
+### What presets are included?
+
+AcerolaFX comes with 5 presets! 3 for gameplay, a generic gpose preset, and a for fun dither preset to show off the effect. The 3 gameplay presets come in different quality levels that have varying levels of performance cost.
+
 ### What is HDR?
 
 HDR stands for *High Dynamic Range* and means that color values can exceed their traditional limit, allowing for a greater range of colors during color correction calculations. Effects that utilize HDR are marked with an (HDR) tag in their tooltip.
