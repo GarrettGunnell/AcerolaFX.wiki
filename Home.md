@@ -8,9 +8,11 @@ Welcome to the **AcerolaFX** wiki - The fully modular and completely customizabl
 
 AcerolaFX is a suite of shader effects for Final Fantasy XIV intended for both gameplay and gpose. AcerolaFX shaders are completely customizable and give you the freedom to create your own personal professional quality GShade preset. Control the ambient occlusion, saturation and contrast of each color channel, add photoshop blend modes and bloom or create your own custom filmic tone mapping curve with auto exposure to keep the game playable. Take advantage of HDR support to create incredibly high contrast, realistic renders. Several presets are provided for use designed by myself which you are free to use, or you can get creative and make what looks best for you!
 
-For an album of gameplay shader examples look [here](https://imgsli.com/MTE0MTg3/0/1)!
+If you're interested, take a look at an album of gameplay shader comparisons [here](https://imgsli.com/MTE0MTg3/0/1)!
 
-If you like the shaders please follow me on [twitter](https://www.twitter.com/Acerola_t) for future updates!
+If you're into gpose, take a look at these [gpose comparisons](https://imgsli.com/MTE0MzUw/0/1)!
+
+If you like the shaders please follow me on [twitter](https://www.twitter.com/Acerola_t) for future updates.
 
 ## Installation
 
