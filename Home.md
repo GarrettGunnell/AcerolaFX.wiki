@@ -36,7 +36,7 @@ AcerolaFX comes with 5 presets! 3 for gameplay, a generic gpose preset, and a fo
 
 ### Can I raid with these presets?
 
-Yes! The gameplay preset has been tuned in such a way that high contrast, filmic visuals are obtained without blowing out the bloom that exists in the game. For an example comparison from The Epic Of Alexander you can look [here](). Notice how the markers aren't disgustingly blown out, how cool!
+Yes! The gameplay preset has been tuned in such a way that high contrast, filmic visuals are obtained without blowing out the bloom that exists in the game. For an example comparison from The Epic Of Alexander you can look [here](https://imgsli.com/MTE0MzEw). Notice how the markers aren't disgustingly blown out, how cool!
 
 ### What is HDR?
 
