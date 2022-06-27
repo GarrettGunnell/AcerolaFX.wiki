@@ -34,6 +34,10 @@ Both! Presets specially tuned and completely viable for general gameplay are pro
 
 AcerolaFX comes with 5 presets! 3 for gameplay, a generic gpose preset, and a for fun dither preset to show off the effect. The 3 gameplay presets come in different quality levels that have varying levels of performance cost.
 
+### Can I raid with these presets?
+
+Yes! The gameplay preset has been tuned in such a way that high contrast, filmic visuals are obtained without blowing out the bloom that exists in the game. For an example comparison from The Epic Of Alexander you can look [here](). Notice how the markers aren't disgustingly blown out, how cool!
+
 ### What is HDR?
 
 HDR stands for *High Dynamic Range* and means that color values can exceed their traditional limit, allowing for a greater range of colors during color correction calculations. Effects that utilize HDR are marked with an (HDR) tag in their tooltip.
