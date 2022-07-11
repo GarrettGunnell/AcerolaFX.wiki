@@ -133,7 +133,7 @@ This is a fully functional color corrector for correcting in HDR or LDR. Brighte
 
 ## Gamma
 
-Gamma corrects the image, gamma values between `0` and `1` will bring up dark colors while values greater than 1 will bring dark colors down.
+The gamma effect applies gamma correction to the image. `Gamma` values between `0` and `1` will bring up dark colors while values greater than 1 will bring dark colors down.
 
 ### Variables
 
