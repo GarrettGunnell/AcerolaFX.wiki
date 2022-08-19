@@ -60,6 +60,10 @@ You should set gamma to 0 in display settings and manually adjust gamma in the `
 
 Any resolutions higher than 1920x1080 may have worse performance. Much larger resolutions such as 4K are unsupported due to GPU thread count limitations. If there is somehow high demand for 4K shaders, I will make it happen.
 
+### How Can I Support You?
+
+All I ask is that you use the tag `#AcerolaFX` on any posts using my shaders, mainly so I can see it!
+
 ### Will these increase my parses?
 
 Yes*
