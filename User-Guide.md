@@ -304,6 +304,14 @@ This emulates the aesthetics of a CRT television. Inspired by Loop Hero's CRT ef
 
 `Mask UI`: Whether or not the UI is affected.
 
+## Composition
+
+This shader effect is meant to help line up scene elements with certain fractions of the photo such as the rule of thirds.
+
+### Variables
+
+`Fraction`: How many segments the render should be divided into.
+
 ## AcerolaFXEnd
 
 This indicates the end of the AcerolaFX pipeline and is responsible for transferring the contents of the AcerolaFX buffer to the actual game's buffer.
