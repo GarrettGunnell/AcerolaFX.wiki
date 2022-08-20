@@ -12,7 +12,7 @@ The new folders are `gshade-presets` and `gshade-shaders`.
 
 ### Disclaimer!
 
-GShade optionally installs a whole lot of other shader files and presets, these other presets will destroy your memory use! These other presets allocate lots of memory for textures you won't be using, which can lead to terrible performance due to the limited memory of most GPUs. Make sure you delete all the other shaders and presets after installing the AcerolaFX shaders if this is of concern to you.
+GShade optionally installs a whole lot of other shader files and presets. These other shaders allocate lots of memory for textures you won't be using, which can lead to terrible performance due to the limited memory of most GPUs. If this is of concern to you make sure to check the `Do Not Load Unused Shaders` box in the `Settings` tab.
 
 ## Download AcerolaFX
 
