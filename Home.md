@@ -34,7 +34,7 @@ Both! Presets specially tuned and completely viable for general gameplay are pro
 
 ### What presets are included?
 
-AcerolaFX comes with 5 presets! 3 for gameplay, a generic gpose preset, and a for fun dither preset to show off the effect. The 3 gameplay presets come in different quality levels that have varying levels of performance cost.
+AcerolaFX comes with 3 main presets titled `LowQuality`, `MediumQuality`, and `HighQuality`. These are intended for gameplay and the name corresponds to the quality level of the preset, with the only real difference being the SSAO settings as that effect has the most impact on performance. Additionally, AcerolaFX comes with a generic `GPose` preset intended as a scratchboard for messing with the shaders and several other presets I have made for fun to demonstrate what's possible.
 
 ### Can I raid with these presets?
 
