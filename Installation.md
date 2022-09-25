@@ -24,8 +24,6 @@ The contents of the `Shaders` folder need to go inside the `Shaders` folder unde
 
 ![files2](https://i.imgur.com/4BdQKdC.png)
 
-Additionally, delete all other folders in the `gshade-shaders` folder except `Shaders` to avoid compilation errors on startup.
-
 The contents of the `Presets` folder need to go inside the `gshade-presets` folder in your Final Fantasy XIV game files.
 
 ![files3](https://user-images.githubusercontent.com/32238555/175761144-041d49fb-fe81-4944-b74c-788d29601d0d.png)
