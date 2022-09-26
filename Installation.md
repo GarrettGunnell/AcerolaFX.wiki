@@ -1,18 +1,12 @@
 ## Install GShade
 
-GShade is a fork of ReShade made specifically for Final Fantasy XIV which you need to download [here](https://gposers.com/gshade/). Default ReShade will not work!
+GShade is a fork of ReShade made specifically for Final Fantasy XIV which you need to download [here](https://gposers.com/gshade/). **Default ReShade will not work!**
 
-After installing you will have new folders in your Final Fantasy XIV game files:
-
-For Steam the file path is: `C:\Program Files (x86)\Steam\steamapps\common\FINAL FANTASY XIV Online\game`
-
-The new folders are `gshade-presets` and `gshade-shaders`.
-
-![files1](https://user-images.githubusercontent.com/32238555/175760967-fd2baf97-05e3-480f-949f-51a68f498670.png)
+After installing you will have new folders in your Final Fantasy XIV game files and User files.
 
 ### Disclaimer!
 
-GShade optionally installs a whole lot of other shader files and presets. These other shaders allocate lots of memory for textures you won't be using, which can lead to terrible performance due to the limited memory of most GPUs. If this is of concern to you make sure to check the `Do Not Load Unused Shaders` box in the `Settings` tab.
+GShade optionally installs a whole lot of other shader files and presets. These other shaders allocate lots of memory for textures you won't be using, which can lead to terrible performance due to the limited memory of most GPUs. If this is of concern to you make sure to check the `Do Not Load Unused Shaders` box in the `Settings` tab to conserve resources.
 
 ## Download AcerolaFX
 
@@ -20,11 +14,17 @@ Now you need to download the AcerolaFX shaders and presets [here](https://github
 
 Extract the contents to get two folders `Presets` and `Shaders`. 
 
-The contents of the `Shaders` folder need to go inside the `Shaders` folder underneath `gshade-shaders` in your Final Fantasy XIV game files, as demonstrated below.
+The first folder you need to care about is `C:\Users\Public\GShade Custom Shaders\Shaders`
 
-![files2](https://i.imgur.com/4BdQKdC.png)
+Here you want to copy all of the shaders inside the AcerolaFX shaders folder into the `GShade Custom Shaders` `Shaders` folder like so:
 
-The contents of the `Presets` folder need to go inside the `gshade-presets` folder in your Final Fantasy XIV game files.
+![customshaders](https://user-images.githubusercontent.com/32238555/192172951-08c0ae5d-bbcd-47c3-bbde-4d5ef1a76fe5.png)
+
+The next folder you need to care about is in your Final Fantasy XIV game files. For steam, this file path is `C:\Program Files (x86)\Steam\steamapps\common\FINAL FANTASY XIV Online\game`.
+
+Here you will find a folder called `gshade-presets`.
+
+The contents of the AcerolaFX `Presets` folder need to go inside the `gshade-presets` folder in your Final Fantasy XIV game files, like so (there's probably a lot more folders in this file for you but I deleted them):
 
 ![files3](https://user-images.githubusercontent.com/32238555/175761144-041d49fb-fe81-4944-b74c-788d29601d0d.png)
 
