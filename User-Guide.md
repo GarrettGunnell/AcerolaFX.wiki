@@ -37,12 +37,12 @@ This is simple depth based fog which can be used to convey distance or tint dist
 `Fog Color`: This is the color of the fog
 
 `Fog Factor Mode`: This is the method by which fog is calculated
-* `Exp`: This mode calculates the fog with a soft curve and never reaches full opacity.
-* `Exp2`: This mode calculates the fog with a harsh curve and reaches full opacity if dense enough.
+* `Exp`: Calculates the fog with a soft curve and never reaches full opacity.
+* `Exp2`: Calculates the fog with a harsh curve and reaches full opacity if dense enough.
 
 `Fog Density`: The density of the fog. Lower the value to reduce the strength of the fog or increase to max to create interesting flat colors in the distance.
 
-`Fog Offset`: This offsets the point at which fog becomes applied, if you want the fog to be further out then increase this.
+`Fog Offset`: Offsets the point at which fog becomes applied, if you want the fog to be further out then increase this.
 
 #### Advanced Settings
 
@@ -54,27 +54,27 @@ Bloom is a cinematic effect for simulating light overwhelming the camera. Bright
 
 ### Variables
 
-`Threshold`: This is the luminance threshold for pixels to be considered bright enough to be bloomed. A higher value means pixels must be very bright to be bloomed.
+`Threshold`: The luminance threshold for pixels to be considered bright enough to be bloomed. A higher value means pixels must be very bright to be bloomed.
 
-`Soft Threshold`: This is the soft threshold for the luminance curve, a higher value softens the threshold and allows more pixels through the pre-filtering.
+`Soft Threshold`: The soft threshold for the luminance curve, a higher value softens the threshold and allows more pixels through the pre-filtering.
 
 #### Advanced Settings
 
-`Down Sample Delta`: This is the offset for pixel coordinates when down sampling the bloom render during blurring, extreme values may result in interesting effects.
+`Down Sample Delta`: The offset for pixel coordinates when down sampling the bloom render during blurring, extreme values may result in interesting effects.
 
-`Up Sample Delta`: This is the offset for pixel coordinates when up sampling the bloom render during blurring, extreme values may result in interesting effects.
+`Up Sample Delta`: The offset for pixel coordinates when up sampling the bloom render during blurring, extreme values may result in interesting effects.
 
 #### Color Correction
 
-This is a copy of the `Color Correction` effect allowing you to color correct and make modifications to the filtered bloom render before it is blended back into the screen. You may also change the method by which the bloom is blended similar to the `Blend` shader effect.
+A copy of the `Color Correction` effect allowing you to color correct and make modifications to the filtered bloom render before it is blended back into the screen. You may also change the method by which the bloom is blended similar to the `Blend` shader effect.
 
 ### Preprocessor Directives
 
-`DEBUG_BLOOM`: Set this to `1` if you would like to see the bloom that is being applied to the screen.
+`DEBUG_BLOOM`: Set to `1` if you would like to see the bloom that is being applied to the screen.
 
-`NUM_DOWNSCALES`: This is the amount of blurring done to the filtered bloom pixels, higher numbers will result in a blurrier bloom render up to a maximum of 8.
+`NUM_DOWNSCALES`: The amount of blurring done to the filtered bloom pixels, higher numbers will result in a blurrier bloom render up to a maximum of 8.
 
-`SAMPLE_SKY`: If set to `1` then the sky will be included when filtering pixels.
+`SAMPLE_SKY`: Set to `1` to apply bloom to the skybox (sometimes looks bad because of color banding).
 
 ## Blend
 
@@ -82,17 +82,17 @@ This shader emulates the functionality of photoshop layer blend modes such as Ov
 
 ### Variables
 
-`Blend Mode`: This is the formula to be used when blending.
-* `No Blend`: This makes the effect do nothing.
-* `Add`: This linearly adds the color or render to itself to brighten the screen.
-* `Multiply`: This multiplies the color or render with itself to bring down darker colors.
-* `Screen`: This inversely multiplies the color or render with itself to bring up brighter colors.
-* `Overlay`: This applies `Multiply` to dark pixels and applies `Screen` to brighter pixels to accentuate contrast.
-* `Hard Light`: This is like `Overlay` except a bit harsher.
-* `Soft Light`: This is like `Overlay` except it is softer on brighter pixels so they do not get as bright.
-* `Color Dodge`: This very harshly brightens pixels to accentuate highlights.
-* `Color Burn`: This very harshly darkens pixels to accentuate shadows.
-* `Vivid Light`: This applies `Color Dodge` to dark pixels and `Color Burn` to light pixels to harshly accentuate contrast.
+`Blend Mode`: The formula to be used when blending.
+* `No Blend`: Makes the effect do nothing.
+* `Add`: Linearly adds the color or render to itself to brighten the screen.
+* `Multiply`: Multiplies the color or render with itself to bring down darker colors.
+* `Screen`: Inversely multiplies the color or render with itself to bring up brighter colors.
+* `Overlay`: Applies `Multiply` to dark pixels and applies `Screen` to brighter pixels to accentuate contrast.
+* `Hard Light`: Like `Overlay` except a bit harsher.
+* `Soft Light`: Like `Overlay` except it is softer on brighter pixels so they do not get as bright.
+* `Color Dodge`: Very harshly brightens pixels to accentuate highlights.
+* `Color Burn`: Very harshly darkens pixels to accentuate shadows.
+* `Vivid Light`: Applies `Color Dodge` to dark pixels and `Color Burn` to light pixels to harshly accentuate contrast.
 * `Acerola Light`: A softer version of `Vivid Light` that crushes mid-tones.
 
 `Blend Color`: The color to be optionally blended with the image.
@@ -109,21 +109,21 @@ This is a fully functional color corrector for correcting in HDR or LDR. Brighte
 
 ### Variables
 
-`HDR`: This toggles whether pixels can exceed their traditional maximum of `1.0` allowing for a wider range of color representation and accuracy.
+`HDR`: Toggles whether pixels can exceed their traditional maximum of `1.0` allowing for a wider range of color representation and accuracy.
 
 #### Color Correct
 
 `Exposure`: Exposure is multiplied with the color to simulate the amount of light entering the camera.
 
-`Temperature`: This value white balances the image to make colors warmer or cooler, negative values are cooler and positive values are warmer.
+`Temperature`: White balances the image to make colors warmer or cooler, negative values are cooler and positive values are warmer.
 
-`Tint`: This value tints the white balanced colors.
+`Tint`: Tints the white balanced colors.
 
-`Contrast`: This adjusts the gain (slope) of the color, each color channel can be adjusted. Set a color to 0 if you want it to be always equal to `Linear Mid Point` aka monochromatic.
+`Contrast`: Adjusts the gain (slope) of the color, each color channel can be adjusted. Set a color to 0 if you want it to be always equal to `Linear Mid Point` aka monochromatic.
 
-`Linear Mid Point`: This adjusts the mid point of the contrast calculation, if the darkest pixel value is `0` and the brightest is `1`, then the midpoint would be `0.5` or half the `Exposure` value.
+`Linear Mid Point`: Adjusts the mid point of the contrast calculation, if the darkest pixel value is `0` and the brightest is `1`, then the midpoint would be `0.5` or half the `Exposure` value.
 
-`Brightness`: This value adds or subtracts to the individual color channels to accentuate specific colors or brighten/darken the image.
+`Brightness`: Adds or subtracts to the individual color channels to accentuate specific colors or brighten/darken the image.
 
 `Color Filter`: This color is multiplied with every pixel to filter the image towards that color.
 
@@ -141,25 +141,25 @@ The gamma effect applies gamma correction to the image. `Gamma` values between `
 
 ## Auto Exposure
 
-Auto exposure is what makes the game playable in HDR, it prevents the screen from getting too bright or too dark and adjusts the exposure to compensate. Auto exposure works by generating a luminance histogram of the image and then calculating an average luminance from the histogram to use for exposure compensation. Low luminance averages will brighten and high luminance averages will darken. The warnings are normal and are a fault of GShade's compilation, they do not mean anything.
+Auto exposure is what makes the game playable in HDR, it prevents the screen from getting too bright or too dark and adjusts the exposure to compensate. Auto exposure works by generating a luminance histogram of the image and then calculating an average luminance from the histogram to use for exposure compensation. Low luminance averages will brighten and high luminance averages will darken.
 
 ### Variables
 
-`Min Log Luminance`: This is the minimum histogram luminance value. Lower values of this will result in darker auto exposure.
+`Min Log Luminance`: The minimum histogram luminance value. Lower values of this will result in darker auto exposure.
 
-`Max Log Luminance`: This is the maximum histogram luminance value. Lower values of this will result in brighter auto exposure.
+`Max Log Luminance`: The maximum histogram luminance value. Lower values of this will result in brighter auto exposure.
 
 #### Advanced Settings
 
-`Tau`: This controls how quickly the auto exposure adjusts to luminance changes.
+`Tau`: Controls how quickly the auto exposure adjusts to luminance changes.
 
-`Sensitivity Constant 1`: This is the first number in a ratio between itself and `Sensitivity Constant 2`. The greater the difference between these numbers, the darker the auto exposure.
+`Sensitivity Constant 1`: Tthe first number in a ratio between itself and `Sensitivity Constant 2`. The greater the difference between these numbers, the darker the auto exposure.
 
 `Sensitivity Constant 2`: Same as above
 
 `Calibration Constant`: I'm not gonna lie I don't really know what this represents but higher values make the screen brighter and lower values make the screen darker.
 
-`Lens Attenuation`: This represents how much the lens reduces light that enters the camera, higher values mean brighter images.
+`Lens Attenuation`: Represents how much the lens reduces light that enters the camera, higher values mean brighter images.
 
 ## Tonemapping
 
@@ -168,9 +168,9 @@ Tonemapping is the conversion of HDR into LDR and is necessary in any HDR render
 ### Variables
 
 `Tonemapper`: The tonemapping operator to use.
-* `RGB Clamp`: This clamps any value that exceeds `1` to `1` without any real tonemapping.
+* `RGB Clamp`: Clamps any value that exceeds `1` to `1` without any real tonemapping.
 * `Hill ACES`: The default filmic curve of Unreal Engine, used in many AAA games for its ease of use.
-* `Narkowicz ACES`: An approximation of the above curve which is much brighter and vibrant. 
+* `Narkowicz ACES`: An approximation of the above curve which is much brighter and more saturated. 
 * `Reinhard Extended`: A popular tonemapping operator that selectively color burns high value pixels based on a defined white point.
 * `Hable`: A completely customizable filmic tonemapping curve created by Naughty Dog for Uncharted 2.
 
@@ -200,7 +200,7 @@ Tonemapping is the conversion of HDR into LDR and is necessary in any HDR render
 
 ## XeGTAO
 
-XeGTAO stands for Ground Truth Ambient Occlusion and is an approximation of ambient occlusion. It is currently the most modern screen space ambient occlusion approach based on Intel's open source version [here](https://github.com/GameTechDev/XeGTAO). It works by comparing depths of neighboring pixels to try and guess how visible a pixel is in any given scene and assigning it an occlusion term to later darken the colors. This effect is not cheap performance wise but has been optimized as much as realistically possible so more people can use it.
+XeGTAO stands for Approximate Ground Truth Ambient Occlusion and is an approximation of legitimate ambient occlusion. It is currently the most modern screen space ambient occlusion approach based on Intel's open source version [here](https://github.com/GameTechDev/XeGTAO). It works by comparing depths of neighboring pixels to try and guess how visible a pixel is in any given scene and assigning it an occlusion term to later darken the colors. This effect is not cheap performance wise but has been optimized as much as realistically possible so more people can use it.
 
 ### Variables
 
@@ -264,7 +264,7 @@ Adjust the focus of the game camera to accentuate specific objects or give a sli
 
 ## Dither
 
-Dithering is a form of selectively applied noise that eliminates color banding and compresses the color palette of the image into a defined amount of allowed colors. Dithering is commonly used for pixel art or retro aesthetics.
+Dithering is a form of selectively applied noise that reduces color banding and compresses the color palette of the image into a defined amount of allowed colors. Dithering is commonly used for pixel art or retro aesthetics.
 
 ### Variables
 
@@ -314,7 +314,7 @@ This shader effect is meant to help line up scene elements with certain fraction
 
 ## Blur
 
-This is a generic blurring effect.
+This is a generic blurring effect, looks good when combined with `Film Grain` or applied before other stylized image effects like `Dithering`.
 
 ### Variables
 
@@ -330,7 +330,7 @@ This shader downscales the render and then upscales again, effectively lowering 
 
 ## Edge Detect
 
-Detects the edges of the image through several methods, pretty basic for now but will be improved in the future.
+Detects the edges of the image through several methods, pretty basic for now but will be improved in the future. Works well with the `Kuwahara Filter` and `Dithering` since `Dithering` struggles with edges.
 
 ### Variables
 
@@ -338,7 +338,7 @@ Detects the edges of the image through several methods, pretty basic for now but
 
 ## Film Grain
 
-Simulates film grain to make images look like they were taken with a film camera. 
+Simulates film grain to make images look like they were taken with a film camera. The process is similar to how you would do it in Photoshop, white noise is generated and blurred and then blended with the image.
 
 ### Variables
 
@@ -346,7 +346,7 @@ Simulates film grain to make images look like they were taken with a film camera
 
 ## Framing
 
-A simple effect for adding a frame to the image.
+A simple effect for adding a frame to the image, only rectangular frames are supported for now.
 
 ### Variables
 
@@ -354,7 +354,7 @@ A simple effect for adding a frame to the image.
 
 ## Kuwahara Filter
 
-The Kuwahara filter attempts to simplify the image and make it look more painterly. 
+The Kuwahara filter attempts to simplify the image and make it look more painterly. It's quite complicated so if you want to know how it works just watch my video on it.
 
 ### Variables
 
