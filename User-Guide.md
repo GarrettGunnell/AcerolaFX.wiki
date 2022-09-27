@@ -312,6 +312,54 @@ This shader effect is meant to help line up scene elements with certain fraction
 
 `Fraction`: How many segments the render should be divided into.
 
+## Blur
+
+This is a generic blurring effect.
+
+### Variables
+
+`Fraction`: How many segments the render should be divided into.
+
+## Downscaler
+
+This shader downscales the render and then upscales again, effectively lowering the resolution of the image.
+
+### Variables
+
+`Fraction`: How many segments the render should be divided into.
+
+## Edge Detect
+
+Detects the edges of the image through several methods, pretty basic for now but will be improved in the future.
+
+### Variables
+
+`Fraction`: How many segments the render should be divided into.
+
+## Film Grain
+
+Simulates film grain to make images look like they were taken with a film camera. 
+
+### Variables
+
+`Fraction`: How many segments the render should be divided into.
+
+## Framing
+
+A simple effect for adding a frame to the image.
+
+### Variables
+
+`Fraction`: How many segments the render should be divided into.
+
+## Kuwahara Filter
+
+The Kuwahara filter attempts to simplify the image and make it look more painterly. 
+
+### Variables
+
+`Fraction`: How many segments the render should be divided into.
+
 ## AcerolaFXEnd
 
 This indicates the end of the AcerolaFX pipeline and is responsible for transferring the contents of the AcerolaFX buffer to the actual game's buffer.
