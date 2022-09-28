@@ -56,10 +56,6 @@ Multiple quality presets are provided for differing performance benchmarks. The 
 
 You should set gamma to 0 in display settings and manually adjust gamma in the `Gamma` shader effect, otherwise the shaders may be darker than intended. You should also disable Final Fantasy XIV's existing SSAO in the graphics settings, as a better SSAO effect is included with `AcerolaFX_XeGTAO`. Lastly, you should adjust character lighting to preference if your character is visibly too dark. Make adjustments to shadow resolution if more performance is desired.
 
-### Why is there a yellow warning message on the Auto Exposure?
-
-You don't have to worry about this! If you care why it happens, it's because the compute shaders use `groupshared` memory to calculate the luminance histogram of the screen, which is a keyword exclusive to compute shaders. But, in ReShade, compute shaders and vertex/frag shaders are compiled alongside one another and vertex/frag shaders do not support the `groupshared` keyword, hence the warning. The vertex/frag shaders are not actually using the `groupshared` memory.
-
 ### How can I support you?
 
 All I ask is that you use the tag `#AcerolaFX` on any posts using my shaders, mainly so I can see it!
