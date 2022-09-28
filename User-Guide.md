@@ -234,9 +234,9 @@ XeGTAO stands for Approximate Ground Truth Ambient Occlusion and is an approxima
 
 `STEPS_PER_SLICE`: The number of samples per slice of noise, Higher values increase performance cost greatly up to a maximum of `3` which is max quality.
 
-## Adaptive Sharpness
+## Sharpness
 
-This sharpness filter is from AMD and is known as [Contrast Adaptive Sharpness](https://github.com/GPUOpen-Effects/FidelityFX-CAS). It adaptively sharpens the image based on contrast to reduce noise and maximize perceived texture detail.
+Sharpness increases the contrast between pixels to give the illusion of higher detail. It's also very useful for accentuating features in general, especially when combined with `Dithering` and the `Kuwahara Filter`.
 
 ### Variables
 
