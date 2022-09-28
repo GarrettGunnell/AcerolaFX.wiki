@@ -12,6 +12,8 @@ If you're interested, take a look at an album of gameplay shader comparisons [he
 
 If you're into gpose, take a look at these [gpose comparisons](https://imgsli.com/MTE0MzUw/0/1)!
 
+New AcerolaFX 3.0 comparisons [here](https://imgsli.com/MTI3NDg5/0/1)!
+
 If you like the shaders please follow me on [twitter](https://www.twitter.com/Acerola_t) for future updates.
 
 ## Installation
