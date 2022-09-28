@@ -346,7 +346,7 @@ This shader downscales the render and then upscales again, effectively lowering 
 
 ### Preprocessor Definitions
 
-`AFX_NUM_DOWNSCALES`: Works the same as the `Bloom` downscale preprocessor definition.
+`AFX_NUM_DOWNSCALES`: Works the same as the `Dither` downscale preprocessor definition.
 
 ## Edge Detect
 
@@ -390,7 +390,7 @@ Simulates film grain to make images look like they were taken with a film camera
 
 ### Preprocessor Definitions
 
-`AFX_NOISE_DOWNSCALE_FACTOR`: Works the same as the `Bloom` downscale preprocessor definition.
+`AFX_NOISE_DOWNSCALE_FACTOR`: Works the same as the `Dither` downscale preprocessor definition.
 
 ## Framing
 
