@@ -240,6 +240,10 @@ This sharpness filter is from AMD and is known as [Contrast Adaptive Sharpness](
 
 ### Variables
 
+`Filter Type`: Which sharpness function to use.
+* `Basic`: The initial naive sharpness filter, causes lots of artifacts and will make things very crispy.
+* `Adaptive`: Contrast adaptive sharpness from AMD, sharpens the image without artifacts.
+
 `Sharpness`: The amount of sharpness applied to the image, `0` is no sharpness, `1` is maximum sharpness.
 
 #### Advanced Settings
@@ -318,7 +322,19 @@ This is a generic blurring effect, looks good when combined with `Film Grain` or
 
 ### Variables
 
-`Fraction`: How many segments the render should be divided into.
+`Blur Mode`: What blur function to use.
+* `Box`: A box blur gives equal weight to every pixel in the blur radius when calculating the average.
+* `Gaussian`: A gaussian blur uses a gaussian function to give more weight to pixels close to the center of the blur radius when calculating the average, which preserves details more.
+
+### Blur Settings
+
+`Kernel Size`: Radius of the blur.
+
+`Blur Strength`: Strength of the blur when using the gaussian blur mode.
+
+### Preprocessor Definitions
+
+`AFX_BLUR_PASSES`: How many times to blur the image, max of 5. If you for some reason need more just clone the effect.
 
 ## Downscaler
 
@@ -326,7 +342,11 @@ This shader downscales the render and then upscales again, effectively lowering 
 
 ### Variables
 
-`Fraction`: How many segments the render should be divided into.
+`Point Filter`: Whether or not to point filter the render when upscaling, will make it look more pixelated.
+
+### Preprocessor Definitions
+
+`AFX_NUM_DOWNSCALES`: Works the same as the `Bloom` downscale preprocessor definition.
 
 ## Edge Detect
 
@@ -334,7 +354,21 @@ Detects the edges of the image through several methods, pretty basic for now but
 
 ### Variables
 
-`Fraction`: How many segments the render should be divided into.
+`Edge Color`: Color of the edges.
+
+`Use Depth`: Whether or not to use depth information to find edges.
+
+`Depth Threshold`: When comparing neighboring depth values, how much of a difference is required to be considered an edge.
+
+`Use Normals`: Whether or not to use screenspace normals to find edges.
+
+`Normal Threshold`: When comparing neighboring normals, how much of a difference is required to be considered an edge.
+
+### Depth Settings
+
+`Falloff`: Works the same as `Fog` falloff.
+
+`Falloff Offset`: Works the same as `Fog` falloff offset.
 
 ## Film Grain
 
@@ -342,7 +376,21 @@ Simulates film grain to make images look like they were taken with a film camera
 
 ### Variables
 
-`Fraction`: How many segments the render should be divided into.
+`Grain Intensity`: Controls how intense the noise is.
+
+`Blend Mode`: How to blend the noise into the image, works the same as the `Blend` shader effect.
+
+`Animate`: Whether or not to animate the noise.
+
+### Blur Settings
+
+`Gaussian Kernel Size`: Radius of the gaussian blur.
+
+`Blur Strength`: Strength of the blur.
+
+### Preprocessor Definitions
+
+`AFX_NOISE_DOWNSCALE_FACTOR`: Works the same as the `Bloom` downscale preprocessor definition.
 
 ## Framing
 
@@ -350,7 +398,25 @@ A simple effect for adding a frame to the image, only rectangular frames are sup
 
 ### Variables
 
-`Fraction`: How many segments the render should be divided into.
+`Frame Color`: The color of the frame.
+
+`Position`: The positional offset of the frame from the center of the screen.
+
+`Rotation`: The rotation of the frame.
+
+### Frame Dimensions
+
+`Left`: The amount of pixels from the left side of the image to cover.
+
+`Right`: The amount of pixels from the right side of the image to cover.
+
+`Top`: The amount of pixels from the top side of the image to cover.
+
+`Bottom`: The amount of pixels from the bottom side of the image to cover.
+
+### Depth
+
+`Depth Cutoff`: Distance from the camera to apply the frame, useful for drawing your character or other objects on top of the frame.
 
 ## Kuwahara Filter
 
@@ -358,7 +424,30 @@ The Kuwahara filter attempts to simplify the image and make it look more painter
 
 ### Variables
 
-`Fraction`: How many segments the render should be divided into.
+`Filter Type`: Which version of the Kuwahara filter to use.
+* `Basic`: The first kuwahara filter, lots of artifacts and very blocky.
+* `Generalized`: Better edge preserving and less artifacts, still blocky.
+* `Anisotropic`: Kernel deforms to the directional information of the image, basically no artifacts.
+`Radius`: Kernel size of the Kuwahara filter.
+`Sharpness`: How defined the edge lines between color segments are.
+
+### Anisotropic Settings
+
+`Blur Radius`: The anisotropic filter blurs the eigenvectors of the image to make it more cohesive, this controls the kernel size of the blur. Doesn't change much.
+
+`Alpha`: Controls the eccentricity of the angle at which the kernel deforms to edge lines. A lower value means more defined edges, a higher value will make it look more like the generalized filter since the kernel can't deform as much.
+
+`Zero Crossing`: Determines how much the sectors of the kuwahara filter overlap with each other when calculating standard deviation weights. Higher values will make the effect blurry.
+
+### Depth Settings
+
+`Depth Aware`: Whether or not to depth filter the effect.
+
+`Sample Sky`: Whether or not to Kuwahara filter the sky. Disable to preserve stars and stuff.
+
+`Min. Kernel Size`: When `Depth Aware` is enabled, this is the effect radius that will be used for objects that are close to the camera. Useful for preserving features like character faces.
+
+`Depth Curve`: Rate at which the kernel size increases as objects get farther away when `Depth Aware` is enabled.
 
 ## AcerolaFXEnd
 
