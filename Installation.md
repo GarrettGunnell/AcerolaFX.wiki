@@ -10,7 +10,7 @@ GShade optionally installs a whole lot of other shader files and presets. These 
 
 ## Download AcerolaFX
 
-Now you need to download the AcerolaFX shaders and presets [here](https://github.com/GarrettGunnell/AcerolaFX/releases) at the bottom of the page.
+Now you need to download the AcerolaFX shaders and presets [here](https://github.com/GarrettGunnell/AcerolaFX/releases) of the latest release.
 
 Extract the contents to get two folders `Presets` and `Shaders`. 
 
