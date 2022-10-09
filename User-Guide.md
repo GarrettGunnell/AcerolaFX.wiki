@@ -449,6 +449,20 @@ The Kuwahara filter attempts to simplify the image and make it look more painter
 
 `Depth Curve`: Rate at which the kernel size increases as objects get farther away when `Depth Aware` is enabled.
 
+## Zoom
+
+This shader effect allows you to zoom in and out from the center of the screen. It's very useful when combined with dithering.
+
+### Variables
+
+`Zoom`: How much to zoom in or out. Smaller values zoom in, larger values zoom out.
+
+`Offset`: The positional offset of the zoom from the center of the screen.
+
+`Point Filter`: Controls if you want to point filter or not when sampling.
+
+`Sample Mode`: This controls what happens to pixel coordinates that are outside the bounds of the image, only applicable when zooming out.
+
 ## AcerolaFXEnd
 
 This indicates the end of the AcerolaFX pipeline and is responsible for transferring the contents of the AcerolaFX buffer to the actual game's buffer.
