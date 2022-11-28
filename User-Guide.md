@@ -99,9 +99,23 @@ This shader emulates the functionality of photoshop layer blend modes such as Ov
 
 `Use Color`: Enable if you want to blend with the color defined above instead of the image.
 
+`Blend Texture`: This is the texture that will be blended into, if enabled.
+
+`Use Texture`: Enable if you want to blend on to a texture.
+
+`Texture Resolution`: This will scale the texture up or down.
+
 `Blend Strength`: The strength of the blend, `0` means no blend, `1` means a full blend.
 
 `Blend Sky`: Whether or not the sky should be included in the blending.
+
+### Preprocessor Directives
+
+`AFX_TEXTURE_HEIGHT`: The height (in pixels) of the custom texture you are wanting to use.
+
+`AFX_TEXTURE_PATH`: The filename of the texture you are wanting to use. This is relative to the search directories provided in your GShade settings. Please be aware that this macro definition must be the same across ALL instances of the `Blend` shader. This means that you are only allowed one custom blend texture per preset, due to this limitation.
+
+`AFX_TEXTURE_WIDTH`: The width (in pixels) of the custom texture you are wanting to use.
 
 ## Color Correction
 
@@ -462,6 +476,103 @@ This shader effect allows you to zoom in and out from the center of the screen. 
 `Point Filter`: Controls if you want to point filter or not when sampling.
 
 `Sample Mode`: This controls what happens to pixel coordinates that are outside the bounds of the image, only applicable when zooming out.
+
+## Difference Of Gaussians
+
+The difference of gaussians is a very simple yet extremely powerful effect capable of stylizing high frequency details (aka edges) of an image. Depending on how you tune the parameters you can end up with visuals emulating charcoal, pencil, colored pencil, pastel, oil, cross hatching, or perhaps something I haven't even thought of yet. 
+
+### Edge Tangent Flow Settings
+
+The difference of gaussians optionally makes use of the directional information of the pixels of the image to only calculate the difference of gaussians across edge tangent lines, reducing the impact of noise on the image while accentuating "true" edge lines much better. These settings control how the edge tangent flow is created.
+
+`Use Flow`: Whether or not to use the edge tangent flow.
+
+`Tangent Flow Deviation`: How much the edge tangent flow map is blurred. A higher number will result in a smoother image while low values will make edge lines chunkier.
+
+`Line Integral Deviation`: The flow difference of gaussians smooths edges by blurring along the edges of the image with something called line integral convolution. This controls how much blurring occurs.
+
+`Line Convolution Step Sizes`: This controls how large the steps between line integral convolution samples are. Small step sizes will result in a more concise image, but larger values can result in more stylized and painterly visuals.
+
+`Calculate Difference Before Smoothing`: By default, the difference of gaussians is calculated before line integral convolution smoothing, but if you'd like to smooth the individual gaussian terms themselves then disable this. It seems not to have much of an effect on ff14, but it made a huge difference on images I rendered in Unity so I might remove this.
+
+### Difference Of Gaussians Settings
+
+These settings control the gaussian blurs that drive the main part of the effect.
+
+`Difference Of Gaussians Deviation`: This controls the size of the gaussian kernel and how much blurring occurs, lower values will give higher detail pencil-like results while higher values will result in more stylized, muddy lines.
+
+`Deviation Scale`: This setting controls the scale between the two gaussian blur standard deviations.
+
+`Sharpness`: This setting accentuates edges.
+
+### Anti Aliasing Settings
+
+This shader makes use of the edge tangent flow map to also smooth out edges and reduce aliasing with the same line integral convolution technique that the flow DoG utilizes.
+
+`Smooth Edges`: Apply anti aliasing or not.
+
+`Edge Smooth Deviation`: Controls how much the edges of the image are smoothed.
+
+`Edge Smoothing Step Sizes`: Same as `Line Convolution Step Sizes` above.
+
+### Threshold Settings
+
+The output of the difference of gaussians calculation itself is not stylized. The stylization happens here in the thresholding, where we decide what values will result in black, white, or somewhere inbetween.
+
+`Threshold Mode`: The type of thresholding to apply.
+* `No Thresholding`: No thresholding will result in a visual change akin to `Tone Mapping`, this can be surprisingly effective.
+* `Tanh`: This makes use of the hyperbolic tangent function to create very high contrast visuals.
+* `Quantization`: This uses the same logic as the dithering shader to quantize the difference of gaussians output giving us very nice mid tones.
+* `Soft Quantization`: A version of `Quantization` that smoothsteps between the steps.
+
+`Quantizer Step`: How many values are allowed when using the `Quantization` or `Soft Quantization` threshold modes.
+
+`White Point`: Any value that is above the white point will be clamped to white. Has no effect on `Soft Quantization`.
+
+`Soft Threshold`: This controls the strength of the `Tanh` curve, applies an exponent to the `Quantization` curve, and controls how smooth `Soft Quantization` appears.
+
+### Cross Hatch Settings
+
+The difference of gaussians is capable of simulating cross hatching by layering several different thresholded outputs of the difference of gaussians calculation.
+
+`Use Hatching`: Whether or not to use cross hatching.
+
+`Hatch Texture`: Which texture to use for cross hatching, I have provided 3 for you but you can also use a custom one if you'd like.
+
+`First Hatch Resolution`: This is the resolution of the hatch texture for the first hatching layer.
+
+`First Hatch Rotation`: This is the rotation of the hatch texture for the first hatching layer.
+
+`Layer 2:` Apply a second layer of hatching.
+
+`Second White Point`: This is the `White Point` of the second layer, by increasing this then you will allow more shadowing to become visible in the cross hatching.
+
+The rest of the variables work the way you think they do.
+
+### Blend Settings
+
+These control how the thresholded output is visualized. 
+
+`Term Strength`: A multiplier on the thresholded output.
+
+`Blend Mode`: How you'd like to blend the thresholded output on to the screen.
+* `No Blend`: No blending occurs, thresholded output appears as is.
+* `Interpolate`: Use the thresholded output to interpolate between the color buffer and the `Min Color` based on the thresholded output.
+* `Two Point Interpolate`: Use the thresholded output to interpolate from `Min Color` to the color buffer to `Max Color`.
+
+`Min Color`: The color that the lowest thresholded value maps to.
+
+`Max Color`: The color that the highest thresholded value maps to.
+
+`Blend Strength`: How much to blend the output with the original color buffer.
+
+### Preprocessor Definitions
+
+`AFX_HATCH_TEXTURE_HEIGHT`: The height (in pixels) of the texture you want to use.
+
+`AFX_HATCH_TEXTURE_PATH`: The file name of the texture you would like to use. Make sure it's in quotes and is inside one of the folders designated in your GShade settings.
+
+`AFX_HATCH_TEXTURE_WIDTH`: The width (in pixels) of the texture you want to use.
 
 ## AcerolaFXEnd
 
