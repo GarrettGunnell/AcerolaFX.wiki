@@ -10,9 +10,9 @@ GShade optionally installs a whole lot of other shader files and presets. These 
 
 ## Download AcerolaFX
 
-Now you need to download the AcerolaFX shaders and presets [here](https://github.com/GarrettGunnell/AcerolaFX/releases) of the latest release.
+Now you need to download the AcerolaFX shaders, presets and textures [here](https://github.com/GarrettGunnell/AcerolaFX/releases) of the latest release.
 
-Extract the contents to get two folders `Presets` and `Shaders`. 
+Extract the contents to get three folders `Presets`, `Shaders` and `Textures`. 
 
 The first folder you need to care about is `C:\Users\Public\GShade Custom Shaders\Shaders`
 
@@ -27,6 +27,11 @@ Here you will find a folder called `gshade-presets`.
 The contents of the AcerolaFX `Presets` folder need to go inside the `gshade-presets` folder in your Final Fantasy XIV game files, like so (there's probably a lot more folders in this file for you but I deleted them):
 
 ![files3](https://user-images.githubusercontent.com/32238555/175761144-041d49fb-fe81-4944-b74c-788d29601d0d.png)
+
+The last folder you need to care about is at the file path `C:\Users\Public\GShade Custom Shaders\Textures`. Here you want to put all the contents of the `Textures` folder that came with the AcerolaFX download. Like so:
+
+![textures](https://user-images.githubusercontent.com/32238555/204273145-4bcf9b3b-ff15-4e2c-9380-f4d5decbb6f2.png)
+
 
 Next, start the game! You should see a GShade overlay telling you to press Shift+F2 to bring up the GShade overlay. Skip or do the tutorial, and then open up the preset dropdown menu to select the AcerolaFX preset you would like to use.
 
