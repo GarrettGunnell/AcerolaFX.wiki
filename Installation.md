@@ -1,6 +1,6 @@
 ## Install GShade
 
-GShade is a fork of ReShade made specifically for Final Fantasy XIV which you need to download [here](https://gposers.com/gshade/). **Default ReShade will not work!**
+GShade is a fork of ReShade made specifically for Final Fantasy XIV which you need to download [here](https://gposers.com/gshade/). **Default ReShade will not work!** (unless you know what you're doing)
 
 After installing you will have new folders in your Final Fantasy XIV game files and User files.
 
