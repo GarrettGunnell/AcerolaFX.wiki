@@ -370,6 +370,8 @@ Detects the edges of the image through several methods, pretty basic for now but
 
 `Edge Color`: Color of the edges.
 
+`Alpha`: The transparency of the edges.
+
 `Use Depth`: Whether or not to use depth information to find edges.
 
 `Depth Threshold`: When comparing neighboring depth values, how much of a difference is required to be considered an edge.
@@ -417,6 +419,8 @@ A simple effect for adding a frame to the image, only rectangular frames are sup
 `Position`: The positional offset of the frame from the center of the screen.
 
 `Rotation`: The rotation of the frame.
+
+`Alpha`: The transparency of the frame.
 
 ### Frame Dimensions
 
@@ -538,6 +542,12 @@ The difference of gaussians is capable of simulating cross hatching by layering 
 `Use Hatching`: Whether or not to use cross hatching.
 
 `Hatch Texture`: Which texture to use for cross hatching, I have provided 3 for you but you can also use a custom one if you'd like.
+
+`Colored Pencil`: Whether to color the hatch or not, if enabled then the crosshatch output is used as a mask for the underlying colors.
+
+`Brightness`: This is a brightness offset on the colored pencil hatch, since without it the pixels are usually very dark.
+
+`Saturation`: Saturation of the colored pencil lines, higher values tend to look more like real colored pencil.
 
 `First Hatch Resolution`: This is the resolution of the hatch texture for the first hatching layer.
 
