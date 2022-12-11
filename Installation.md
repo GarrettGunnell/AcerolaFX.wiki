@@ -17,6 +17,9 @@ Extract the contents to get three folders `Presets`, `Shaders` and `Textures`.
 The first folder you need to care about is `C:\Users\Public\GShade Custom Shaders\Shaders`
 
 Here you want to copy all of the shaders inside the AcerolaFX shaders folder (as well as the `Includes` folder) into the `GShade Custom Shaders` `Shaders` folder like so:
+
+
+
 ![shaderfilepath](https://user-images.githubusercontent.com/32238555/206882990-4b533b9c-8b00-49ce-b2c5-590930eed33a.png)
 
 
