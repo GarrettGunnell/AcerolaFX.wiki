@@ -16,9 +16,9 @@ Extract the contents to get three folders `Presets`, `Shaders` and `Textures`.
 
 The first folder you need to care about is `C:\Users\Public\GShade Custom Shaders\Shaders`
 
-Here you want to copy all of the shaders inside the AcerolaFX shaders folder into the `GShade Custom Shaders` `Shaders` folder like so:
+Here you want to copy all of the shaders inside the AcerolaFX shaders folder (as well as the `Includes` folder) into the `GShade Custom Shaders` `Shaders` folder like so:
+![shaderfilepath](https://user-images.githubusercontent.com/32238555/206882990-4b533b9c-8b00-49ce-b2c5-590930eed33a.png)
 
-![customshaders](https://user-images.githubusercontent.com/32238555/192172951-08c0ae5d-bbcd-47c3-bbde-4d5ef1a76fe5.png)
 
 The next folder you need to care about is in your Final Fantasy XIV game files. For steam, this file path is `C:\Program Files (x86)\Steam\steamapps\common\FINAL FANTASY XIV Online\game`.
 
