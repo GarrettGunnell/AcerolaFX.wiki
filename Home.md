@@ -80,6 +80,6 @@ Feel free to contact me on [twitter](https://www.twitter.com/Acerola_t) or [disc
 
 A thank you to those who have contributed to the project.
 
-* Yretenai, for adding alpha blending to the frame shader.
+* **Yretenai**, for adding alpha blending to the frame shader.
 
-* Karkarov, for creating the GoldenAge preset.
+* **Karkarov**, for creating the GoldenAge preset.
