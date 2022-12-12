@@ -76,3 +76,10 @@ Yes*
 
 Feel free to contact me on [twitter](https://www.twitter.com/Acerola_t) or [discord](https://discord.gg/YUkvwhSZ2x) if you need help with the shaders.
 
+## Credits
+
+A thank you to those who have contributed to the project.
+
+* Yretenai, for adding alpha blending to the frame shader.
+
+* Karkarov, for creating the GoldenAge preset.
