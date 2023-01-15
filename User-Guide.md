@@ -266,19 +266,43 @@ Sharpness increases the contrast between pixels to give the illusion of higher d
 
 `Falloff Offset`: The distance at which sharpness begins to falloff.
 
-## Depth Of Field
+## Bokeh Blur
 
-Adjust the focus of the game camera to accentuate specific objects or give a slight blur to everything for a comforting aesthetic. The warning is normal and does not affect function.
+Adjust the focus of the game camera to accentuate specific objects while simulating how an actual camera lens receives out of focus light. This effect does not play well with the UI, so turn it off.
 
 ### Variables
 
-`Focus Distance`: The distance of the focus plane, objects at this distance will be in focus.
+`Focal Plane`: The distance of the focal plane from the camera, objects at this distance will be in focus.
 
 `Focus Range`: The range of objects around that distance that will be in focus.
 
-`Bokeh Size`: The size of the blur radius.
+#### Bokeh Settings
 
-`Bokeh Sample Offset`: The offset between pixel samples during blurring.
+`Aperture Shape`: This is the shape of the camera aperture and will change the shape of the light blobs.
+
+`Rotation`: Rotation of the aperture shape.
+
+`Sample Distance`: This changes the distance between pixel samples while blurring as a multiplier of the kernel size. This parameter is also the only way to adjust the size of the circle aperture shape due to implementation limitations.
+
+#### Near/Far Field Settings
+
+The bokeh blur works by combining two blurred images, where one image is the pixels close to the camera and the other image is the pixels farther from the camera. These two images are referred to as the near and far field, and you can customize both of them to have different blur settings to achieve different visual effects. The settings are the same for both images.
+
+`Point Filter`: Whether or not to point filter while sampling the color buffer during blurring. Enable this to get a sharper bokeh blur.
+
+`Kernel Size`: Size of the blurring kernel, a larger size will result in a blurrier image.
+
+`Near Fill Size`: Bokeh Blur effects suffer from undersampling, meaning there can be visible gaps in the blur kernel. To try and remedy this a max filter is applied to the output in order to fill in the gaps, this setting controls the size of the max filter.
+
+`Exposure`: Simulates exposure, higher values will give a more characteristic bokeh blur while lower values will be a more traditional soft depth of field focusing.
+
+#### Advanced Settings
+
+`Prevent Spillage`: This is a method proposed in a paper to prevent intensity leakage or bright background pixels spilling on to foreground pixels. I don't find it to be that effective or meaningful, but the option is there to try out.
+
+`Near CoC Fill`: When the near field is blended with the final output, to create a more convincing near field blur we additionally blur along the edge of the near field and then blend it with the output. This parameter controls the border size of the blur. You probably don't need to change this.
+
+`Near CoC Blur`: This controls the strength of the blur described above. You probably don't need to change this.
 
 ## Dither
 
