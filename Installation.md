@@ -6,6 +6,8 @@ Go to [this](http://static.reshade.me/#download) website and download the `ReSha
 
 *When installing, ReShade will warn you that this can get you banned from multiplayer games. Do not worry about this as the final fantasy xiv community team has openly stated that ReShade is not a bannable offense. But, if you're a streamer, you may want to tread carefully.*
 
+When asked what exe to attach to, choose `ffxiv_dx11.exe`
+
 ## Download AcerolaFX
 
 Now you need to download the AcerolaFX shaders, presets and textures [here](https://github.com/GarrettGunnell/AcerolaFX/releases) of the latest release.
