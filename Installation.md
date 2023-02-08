@@ -1,12 +1,10 @@
-## Install GShade
+## Install ReShade
 
-GShade is a fork of ReShade made specifically for Final Fantasy XIV which you need to download [here](https://gposers.com/gshade/). **Default ReShade will not work!** (unless you know what you're doing)
+ReShade is a generic post processing injector for games, it allows my shaders to execute and modify the final output of the game before it's displayed to you.
 
-After installing you will have new folders in your Final Fantasy XIV game files and User files.
+Go to [this](http://static.reshade.me/#download) website and download the `ReShade with full add-on support` version. **If you do not get this version, my shaders will display a black screen.**
 
-### Disclaimer!
-
-GShade optionally installs a whole lot of other shader files and presets. These other shaders allocate lots of memory for textures you won't be using, which can lead to terrible performance due to the limited memory of most GPUs. If this is of concern to you make sure to check the `Do Not Load Unused Shaders` box in the `Settings` tab to conserve resources.
+*When installing, ReShade will warn you that this can get you banned from multiplayer games. Do not worry about this as the final fantasy xiv community team has openly stated that ReShade is not a bannable offense. But, if you're a streamer, you may want to tread carefully.*
 
 ## Download AcerolaFX
 
@@ -14,36 +12,50 @@ Now you need to download the AcerolaFX shaders, presets and textures [here](http
 
 Extract the contents to get three folders `Presets`, `Shaders` and `Textures`. 
 
-The first folder you need to care about is `C:\Users\Public\GShade Custom Shaders\Shaders`
+## Place Files In The Right Place
 
-Here you want to copy all of the shaders inside the AcerolaFX shaders folder (as well as the `Includes` folder) into the `GShade Custom Shaders` `Shaders` folder like so:
+First you want to navigate to this folder: `C:\Program Files (x86)\Steam\steamapps\common\FINAL FANTASY XIV Online\game`
 
+*If you do not play ff14 through steam then your file path will probably look something like `C:\Program Files (x86)\SquareEnix\FINAL FANTASY XIV Online\game`*
 
+ReShade has placed two folders into the `game` folder of Final Fantasy XIV, `reshade-presets` and `reshade-shaders`.
 
-![shaderfilepath](https://user-images.githubusercontent.com/32238555/206882990-4b533b9c-8b00-49ce-b2c5-590930eed33a.png)
-
-
-The next folder you need to care about is in your Final Fantasy XIV game files. For steam, this file path is `C:\Program Files (x86)\Steam\steamapps\common\FINAL FANTASY XIV Online\game`.
-
-Here you will find a folder called `gshade-presets`.
-
-The contents of the AcerolaFX `Presets` folder need to go inside the `gshade-presets` folder in your Final Fantasy XIV game files, like so (there's probably a lot more folders in this file for you but I deleted them):
-
-![files3](https://user-images.githubusercontent.com/32238555/175761144-041d49fb-fe81-4944-b74c-788d29601d0d.png)
-
-The last folder you need to care about is at the file path `C:\Users\Public\GShade Custom Shaders\Textures`. Here you want to put all the contents of the `Textures` folder that came with the AcerolaFX download. Like so:
-
-![textures](https://user-images.githubusercontent.com/32238555/204273145-4bcf9b3b-ff15-4e2c-9380-f4d5decbb6f2.png)
+The first thing you want to do is place the contents of the AcerolaFX `Presets` folder into the `reshade-presets` folder like so:
+![folder1](https://user-images.githubusercontent.com/32238555/217424275-cd69f151-cf32-4174-be7a-ec59be62539d.png)
 
 
-Next, start the game! You should see a GShade overlay telling you to press Shift+F2 to bring up the GShade overlay. Skip or do the tutorial, and then open up the preset dropdown menu to select the AcerolaFX preset you would like to use.
 
-![gshade overlay](https://user-images.githubusercontent.com/32238555/175761346-f0b48556-eb1c-4e85-a690-5bf6dac5e011.png)
+Then we go back up to the `game` folder and navigate into `reshade-shaders`. This folder contains two folders, `Shaders` and `Textures`.
 
-Once you select a preset, the visuals of the game should be much better (or not if you think my shaders look bad I guess). If the visuals did not change, there was probably a compilation error from following the instructions wrong. Check out the Log tab to see the error and fix it.
+You want to place the contents of the AcerolaFX `Shaders` folder into the `reshade-shaders` `Shaders` folder, like so:
+
+![folder2](https://user-images.githubusercontent.com/32238555/217425061-b4660527-7108-41f8-8f6c-8c2655982ea7.png)
+
+Then do the same for the `Textures` folder, like so:
+
+![folder3](https://user-images.githubusercontent.com/32238555/217425355-684e5d2d-8d83-47c1-83fa-b76b5f8b0524.png)
+
+## Start The Game
+
+Next, start the game! You should see a ReShade overlay telling you to press a specific button to bring up the ReShade overlay. Skip or do the tutorial, and then open up the preset dropdown menu to select the AcerolaFX preset you would like to use.
+
+![overlay](https://user-images.githubusercontent.com/32238555/217426574-83291d34-46b2-4157-b3ec-1a11c59dbf1c.png)
+
+Once you select a preset, the visuals of the game should be much better (or not if you think my shaders look bad I guess).
+
+### Quick Troubleshooting
+
+* **The preset did not enable any shaders!!!!!**
+* * This means that the presets cannot find the shaders to enable, double check that my shaders are in the right spot with the proper file structure and restart the game.
+
+* **It's a black screen!!!!!** alt. **My screen is flickering!!!!!**
+* * This means you did not download the version of reshade with full add on support. Please go and uninstall reshade and then reinstall with the proper download from their website.
 
 ## Adjust Graphics Settings
 
 Final Fantasy XIV's graphics settings can interfere with the appearance of AcerolaFX shaders. Make sure you go into the game's `System Configuration` and underneath `Display Settings` set `Full Screen Mode Gamma Correction` to `0` and adjust `Character Lighting` to personal preference. Lastly, go into `Graphics Settings` and disable `Screen Space Ambient Occlusion` so that it doesn't clash with the the `XeGTAO` AcerolaFX shader.
 
 You're all set to play Final Fantasy XIV with AcerolaFX presets! If you'd like to learn the specifics of each shader effect for gposing, be sure to read the [user guide](https://github.com/GarrettGunnell/AcerolaFX/wiki/User-Guide)!
+
+You can do amazing things such as this:
+![2023-02-04_03-21-47-448_VideoExamples](https://user-images.githubusercontent.com/32238555/217427460-279f5e5a-0777-4b6c-a81d-30107b058fd6.png)
