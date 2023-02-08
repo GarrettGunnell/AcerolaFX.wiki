@@ -8,7 +8,7 @@ Welcome to the **AcerolaFX** wiki - The fully modular and completely customizabl
 
 ## What is AcerolaFX?
 
-AcerolaFX is a suite of shader effects for Final Fantasy XIV intended for both gameplay and gpose. AcerolaFX shaders are completely customizable and give you the freedom to create your own personal professional quality GShade preset. Control the ambient occlusion, saturation and contrast of each color channel, add photoshop blend modes and bloom or create your own custom filmic tone mapping curve with auto exposure to keep the game playable. Take advantage of HDR support to create incredibly high contrast, realistic renders. AcerolaFX also comes with a number of effects for stylizing the game such as transforming your photos into cross hatched sketches or simplified oil paintings! Several presets are provided for use designed by myself which you are free to use, or you can get creative and make what looks best for you!
+AcerolaFX is a suite of shader effects for Final Fantasy XIV intended for both gameplay and gpose. AcerolaFX shaders are completely customizable and give you the freedom to create your own personal professional quality ReShade preset. Control the ambient occlusion, saturation and contrast of each color channel, add photoshop blend modes and bloom or create your own custom filmic tone mapping curve with auto exposure to keep the game playable. Take advantage of HDR support to create incredibly high contrast, realistic renders. AcerolaFX also comes with a number of effects for stylizing the game such as transforming your photos into cross hatched sketches or simplified oil paintings! Several presets are provided for use designed by myself which you are free to use, or you can get creative and make what looks best for you!
 
 If you're interested, take a look at an album of gameplay shader comparisons [here](https://imgsli.com/MTE0MTg3/0/1)!
 
@@ -30,9 +30,9 @@ For information about every effect and how to use it, please refer to the [user 
 
 ## Frequently Asked Questions
 
-### Will ReShade/GShade get me banned from Final Fantasy XIV?
+### Will ReShade get me banned from Final Fantasy XIV?
 
-No, the community team of Final Fantasy XIV has explicitly stated that ReShade (and subsequently GShade) is not against ToS and is not bannable.
+No, the community team of Final Fantasy XIV has explicitly stated that ReShade is not against ToS and is not bannable.
 
 ### Are these shaders for gameplay or gpose?
 
@@ -64,7 +64,7 @@ You should set gamma to 0 in display settings and manually adjust gamma in the `
 
 ### How can I support you?
 
-All I ask is that you use the tag `#AcerolaFX` on any posts using my shaders, mainly so I can see it! I also have a [patreon](https://www.patreon.com/acerola_t) but my shaders will always be freely available and nothing will ever be paywalled.
+All I ask is that you use the tag `#AcerolaFX` on any posts using my shaders, mainly so I can see it! I also have a [patreon](https://www.patreon.com/acerola_t) but my shaders will always be freely available and **nothing will ever be paywalled.**
 
 ### Will these increase my parses?
 
