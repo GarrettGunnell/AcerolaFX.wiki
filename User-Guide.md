@@ -472,27 +472,23 @@ A simple effect for adding a frame to the image, only rectangular frames are sup
 
 `Frame Shape`: What shape frame.
 
+`Frame Color`: The color of the frame.
+
 `Alpha`: The transparency of the frame.
 
-`Frame Color`: The color of the frame.
+`Shape Dimensions`: The width and height of the frame shape.
+
+`Invert`: Invert the frame shape.
 
 `Position`: The positional offset of the frame from the center of the screen.
 
 `Rotation`: The rotation of the frame.
 
-### Frame Dimensions
-
-`Left`: The amount of pixels from the left side of the image to cover.
-
-`Right`: The amount of pixels from the right side of the image to cover.
-
-`Top`: The amount of pixels from the top side of the image to cover.
-
-`Bottom`: The amount of pixels from the bottom side of the image to cover.
-
-### Depth
-
 `Depth Cutoff`: Distance from the camera to apply the frame, useful for drawing your character or other objects on top of the frame.
+
+### Preprocessor Definitions
+
+`AFX_FRAME_COUNT`: The number of frame shader clones. Works the same as the others.
 
 ## Kuwahara Filter
 
@@ -641,6 +637,54 @@ These control how the thresholded output is visualized.
 `AFX_HATCH_TEXTURE_PATH`: The file name of the texture you would like to use. Make sure it's in quotes and is inside one of the folders designated in your GShade settings.
 
 `AFX_HATCH_TEXTURE_WIDTH`: The width (in pixels) of the texture you want to use.
+
+## Chromatic Aberration
+
+Simulates the chromatic aberration phenomenon present in a faulty camera lens when a lens cannot focus all color waves to a single point.
+
+### Variables
+
+`Debug Mask`: Debug the focal point of the chromatic aberration. The black parts of the mask will have no chromatic aberration while the white parts will have full chromatic aberration.
+
+`Focal Point Offset`: The offset of the focal point from the center of the screen.
+
+`Focus Radius`: The width and height of the focal point.
+
+`Hardness`: How smooth of a gradient there is between unaffected and affected regions of the image.
+
+`Intensity`: How intense the chromatic aberration is.
+
+`Color Offsets`: How each color channel should be offset.
+
+## Vignette
+
+An effect that simulates a camera vignette, the dark area surrounding a photo.
+
+### Variables
+
+`Vignette Color`: The color of the vignette, traditionally black.
+
+`Vignette Size`: The width and height of the vignette.
+
+`Vignette Offset`: The positional offset of the vignette from the center of the screen.
+
+`Intensity`: The strength of the vignette.
+
+`Roundness`: The roundness of the vignette, larger values will create a more square vignette.
+
+`Smoothness`: The gradient of the vignette, `0` will result in no gradient.
+
+## Palette Swap
+
+This effect can be used to swap out the color values of the image with your own desired colors. In order to use this effect to its fullest potential you will need to do some very specific steps. First, you need to desaturate the image with the `Color Correct` shader to make the image grayscale. Then, you need to `Dither` the image. The `Dither` settings will control how many grayscale values are present in the image, based on the `Color Count` settings. For example, if you set the color count settings to `4` then there will be `4` colors for you to swap out with this `Palette Swap` shader. 
+
+### Variables
+
+The only variables are the colors to be swapped. `Color 1` is the color that maps to black in a grayscale image, and `Color 2` will map to the next color above black, and so on.
+
+### Preprocessor Definitions
+
+`AFX_PALETTE_COUNT`: The number of colors to swap. This should be equal to the `Color Count` in the `Dither` shader.
 
 ## AcerolaFXEnd
 
