@@ -1,6 +1,6 @@
 Welcome to the **AcerolaFX** user guide! Here you will find a detailed description of each effect and what each setting does.
 
-If you are unfamiliar with GShade, you can customize shader effect options by bringing up the overlay and messing with the numbers in the bottom left. <br>
+If you are unfamiliar with ReShade, you can customize shader effect options by bringing up the overlay and messing with the numbers in the bottom left. <br>
 
 ![GShade](https://user-images.githubusercontent.com/32238555/175761527-2b0cf276-594a-4910-bf61-4fe825a560ca.png)
 
@@ -8,9 +8,9 @@ Many of the AcerolaFX options are boxes that can be clicked and dragged to smoot
 
 ## AcerolaFX Basics
 
-The AcerolaFX shaders operate on an injected HDR buffer which lies inbetween the GShade buffer and the AcerolaFX shaders, this is why the shaders are incompatible with GShade effects written by other authors because they write to different output textures. This limitation means that all AcerolaFX shaders must go inbetween the `AcerolaFXStart` effect and the `AcerolaFXEnd` effect, as these shaders are responsible for inputting and outputting the proper buffers. The tradeoff is a completely legitimate HDR pipeline in which high dynamic range pixel values are genuinely preserved between shader passes and not faked like with other GShade effects. 
+The AcerolaFX shaders operate on an injected HDR buffer which lies inbetween the ReShade buffer and the AcerolaFX shaders, this is why the shaders are incompatible with ReShade effects written by other authors because they write to different output textures. This limitation means that all AcerolaFX shaders must go inbetween the `AcerolaFXStart` effect and the `AcerolaFXEnd` effect, as these shaders are responsible for inputting and outputting the proper buffers. The tradeoff is a completely legitimate HDR pipeline in which high dynamic range pixel values are genuinely preserved between shader passes and not faked like with other ReShade effects. 
 
-With AcerolaFX, every single effect is completely modular and can be combined in different ways to create different render pipelines. Effects can be optionally cloned and reused to further stylize or make advanced combinations.
+With AcerolaFX, every single effect is completely modular and can be combined in different ways to create different render pipelines. Many effects can be optionally cloned and reused to further stylize or make advanced combinations.
 
 An example AcerolaFX pipeline looks like so: <br>
 ![pipeline1](https://user-images.githubusercontent.com/32238555/175762348-5d18ebb4-ca9a-4b46-a15e-bb39adc02094.png)
@@ -58,7 +58,13 @@ Bloom is a cinematic effect for simulating light overwhelming the camera. Bright
 
 `Soft Threshold`: The soft threshold for the luminance curve, a higher value softens the threshold and allows more pixels through the pre-filtering.
 
+`Intensity`: The brightness of the bloomed areas.
+
 #### Advanced Settings
+
+`Use Karis Average`: The karis average is a luminance weighted sum, meaning that really bright pixels will be suppressed when calculating bloom. This prevents isolated, extremely bright pixels from flickering and causing ugly popping bloom artifacts.
+
+`Luminance Bias`: The bias for the karis average, the higher the bias the more brighter pixels are suppressed.
 
 `Down Sample Delta`: The offset for pixel coordinates when down sampling the bloom render during blurring, extreme values may result in interesting effects.
 
@@ -95,21 +101,23 @@ This shader emulates the functionality of photoshop layer blend modes such as Ov
 * `Vivid Light`: Applies `Color Dodge` to dark pixels and `Color Burn` to light pixels to harshly accentuate contrast.
 * `Acerola Light`: A softer version of `Vivid Light` that crushes mid-tones.
 
+`Blend Strength`: The strength of the blend, `0` means no blend, `1` means a full blend.
+
+`Blend Sky`: Whether or not the sky should be included in the blending.
+
 `Blend Color`: The color to be optionally blended with the image.
 
 `Use Color`: Enable if you want to blend with the color defined above instead of the image.
 
 `Blend Texture`: This is the texture that will be blended into, if enabled.
 
-`Use Texture`: Enable if you want to blend on to a texture.
-
 `Texture Resolution`: This will scale the texture up or down.
 
-`Blend Strength`: The strength of the blend, `0` means no blend, `1` means a full blend.
-
-`Blend Sky`: Whether or not the sky should be included in the blending.
+`Use Texture`: Enable if you want to blend on to a texture.
 
 ### Preprocessor Directives
+
+`AFX_BLEND_COUNT`: How many blend passes to clone. Max is 10. When increasing this value, a new `Blend` pass will appear at the bottom of the effects list that you will need to enable.
 
 `AFX_TEXTURE_HEIGHT`: The height (in pixels) of the custom texture you are wanting to use.
 
@@ -124,8 +132,6 @@ This is a fully functional color corrector for correcting in HDR or LDR. Brighte
 ### Variables
 
 `HDR`: Toggles whether pixels can exceed their traditional maximum of `1.0` allowing for a wider range of color representation and accuracy.
-
-#### Color Correct
 
 `Exposure`: Exposure is multiplied with the color to simulate the amount of light entering the camera.
 
@@ -144,6 +150,10 @@ This is a fully functional color corrector for correcting in HDR or LDR. Brighte
 `Color Filter Intensity`: This value is multiplied with `Color Filter` to allow for HDR color filtering, this also doubles as a secondary `Exposure` in functionality.
 
 `Saturation`: Adjusts the intensity of each color channel, 0 is desaturated and values that exceed 1 will result in more vibrant colors.
+
+### Preprocessor Directives
+
+`AFX_CORRECT_COUNT`: How many color correct passes to clone. Max is 10. When increasing this value, a new `Color Correct` pass will appear at the bottom of the effects list that you will need to enable.
 
 ## Gamma
 
@@ -260,11 +270,13 @@ Sharpness increases the contrast between pixels to give the illusion of higher d
 
 `Sharpness`: The amount of sharpness applied to the image, `0` is no sharpness, `1` is maximum sharpness.
 
-#### Advanced Settings
-
 `Sharpness Falloff`: Similar to `Fog` this depth filters the sharpness so that distant objects are not sharpened.
 
 `Falloff Offset`: The distance at which sharpness begins to falloff.
+
+### Preprocessor Definitions
+
+`AFX_SHARPNESS_CLONE_COUNT`: How many sharpness passes to clone. Max is 10. When increasing this value, a new `Sharpness` pass will appear at the bottom of the effects list that you will need to enable.
 
 ## Bokeh Blur
 
@@ -275,6 +287,20 @@ Adjust the focus of the game camera to accentuate specific objects while simulat
 `Focal Plane`: The distance of the focal plane from the camera, objects at this distance will be in focus.
 
 `Focus Range`: The range of objects around that distance that will be in focus.
+
+#### Tonemap Settings
+
+`Inverse Tonemap`: Inverse tonemapping is a technique for making SDR (0-1) pixel values more like HDR values. This is which tonemapper to use for the inverse. I recommend `Lottes`.
+
+`Reverse Tonemap`: Whether or not to reverse the inverse tonemapping at the end of the effect, don't enable if you plan to tonemap in the `Tonemapping` shader.
+
+`Exposure`: Multiplier on the color value as well as a parameter for the inverse tonemappers.
+
+`Inverse Karis Average`: An inverse of the luminance weighted Karis average to really accentuate bright pixels to get brighter highlights on out of focus shots. 
+
+`Luminance Multiplier`: An exponent on the weight of the inverted Karis average calculation.
+
+`Luminance Bias`: The luminance bias for the Karis averaging.
 
 #### Bokeh Settings
 
@@ -310,6 +336,16 @@ Dithering is a form of selectively applied noise that reduces color banding and 
 
 ### Variables
 
+`Noise Mode`: Which noise to dither with. `Bayer` noise is better for traditional color banding reduction, but does not do well with organic objects. `Blue` noise is better at dithering organic objects.
+
+`Bayer Level`: The bayer matrix used to apply the noise.
+
+`Blue Noise Texture`: Which blue noise texture to dither with.
+
+`Animate Noise`: Cycle through the blue noise textures or the bayer levels to get a cool animation.
+
+`Animation Speed`: Speed of the noise animation. 0 is 1 second per cycle.
+
 `Spread`: The gradient spread of the color between allowed colors.
 
 `Red Color Count`: The amount of allowed values in the red color channel. For example, if the amount is 2 then a color will either be 100% red or black.
@@ -320,13 +356,11 @@ Dithering is a form of selectively applied noise that reduces color banding and 
 
 This means that the amount of allowed colors in a dithered image is the product of the allowed values per channel. For example, if every count per channel is 2, then the number of colors is `2` * `2` * `2` = `8`. Black, white, blue, red, green, yellow, purple, cyan.
 
-`Bayer Level`: The bayer matrix used to apply the noise.
-
 `Mask UI`: Whether to dither the UI or not.
 
 ### Preprocessor Directives
 
-`DOWNSCALE_FACTOR`: This controls how large the dithered pixels are by a factor of 2. A `DOWNSCALE_FACTOR` of `0` will result in no downscaling since `2 ^ 0` = `1` while a `DOWNSCALE_FACTOR` of `1` will double the size of the pixels.
+`AFX_DITHER_DOWNSCALE`: This controls how large the dithered pixels are by a factor of 2. A `AFX_DITHER_DOWNSCALE` of `0` will result in no downscaling since `2 ^ 0` = `1` while a `AFX_DITHER_DOWNSCALE` of `1` will double the size of the pixels.
 
 ## CRT
 
@@ -384,11 +418,11 @@ This shader downscales the render and then upscales again, effectively lowering 
 
 ### Preprocessor Definitions
 
-`AFX_NUM_DOWNSCALES`: Works the same as the `Dither` downscale preprocessor definition.
+`AFX_DOWNSCALE_FACTOR`: Works the same as the `Dither` downscale preprocessor definition.
 
 ## Edge Detect
 
-Detects the edges of the image through several methods, pretty basic for now but will be improved in the future. Works well with the `Kuwahara Filter` and `Dithering` since `Dithering` struggles with edges.
+Detects the edges of the image.
 
 ### Variables
 
@@ -396,11 +430,9 @@ Detects the edges of the image through several methods, pretty basic for now but
 
 `Alpha`: The transparency of the edges.
 
-`Use Depth`: Whether or not to use depth information to find edges.
+`Edge Mode`: What to compare to decide what's an edge. `Depth` will only compare neighboring depth values, while `Depth and Normals` will also compare neighboring normal vectors.
 
 `Depth Threshold`: When comparing neighboring depth values, how much of a difference is required to be considered an edge.
-
-`Use Normals`: Whether or not to use screenspace normals to find edges.
 
 `Normal Threshold`: When comparing neighboring normals, how much of a difference is required to be considered an edge.
 
@@ -418,7 +450,7 @@ Simulates film grain to make images look like they were taken with a film camera
 
 `Grain Intensity`: Controls how intense the noise is.
 
-`Blend Mode`: How to blend the noise into the image, works the same as the `Blend` shader effect.
+`Luminance Response`: Real film grain is mostly applied to dark areas of an image, this setting will make the film grain less impactful on brighter areas of the image.
 
 `Animate`: Whether or not to animate the noise.
 
@@ -438,13 +470,15 @@ A simple effect for adding a frame to the image, only rectangular frames are sup
 
 ### Variables
 
+`Frame Shape`: What shape frame.
+
+`Alpha`: The transparency of the frame.
+
 `Frame Color`: The color of the frame.
 
 `Position`: The positional offset of the frame from the center of the screen.
 
 `Rotation`: The rotation of the frame.
-
-`Alpha`: The transparency of the frame.
 
 ### Frame Dimensions
 
