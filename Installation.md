@@ -2,7 +2,7 @@
 
 ReShade is a generic post processing injector for games, it allows my shaders to execute and modify the final output of the game before it's displayed to you.
 
-Go to [this](http://static.reshade.me/#download) website and download the `ReShade with full add-on support` version. **If you do not get this version, my shaders will display a black screen.**
+Go to [this](https://reshade.me/#download) website and download the `ReShade with full add-on support` version. **If you do not get this version, my shaders will display a black screen.**
 
 *When installing, ReShade will warn you that this can get you banned from multiplayer games. Do not worry about this as the final fantasy xiv community team has openly stated that ReShade is not a bannable offense. But, if you're a streamer, you may want to tread carefully.*
 
