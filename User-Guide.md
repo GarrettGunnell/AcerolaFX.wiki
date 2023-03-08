@@ -686,6 +686,51 @@ The only variables are the colors to be swapped. `Color 1` is the color that map
 
 `AFX_PALETTE_COUNT`: The number of colors to swap. This should be equal to the `Color Count` in the `Dither` shader.
 
+## Pixel Sort
+
+This effect sorts the pixels on the screen. It is extremely expensive and it heavily taxes my 1660 so if you have a worse GPU then maybe don't use it.
+
+### Mask Settings
+
+These settings determine what pixels on the screen are sorted, it's called a contrast mask.
+
+`Low Threshold`: Pixels that are numerically darker than this value will not be sorted.
+
+`High Threshold`: Pixels that are numerically brighter than this value will not be sorted.
+
+`Invert Mask`: Invert the mask.
+
+`Random Offset`: Randomly offsets the segments to make them less uniform.
+
+`Offset Animation Speed`: Animate the random offsets to make the effect more appealing in real time.
+
+### Span Settings
+
+A 'span' refers to a contiguous segment of the mask that will be sorted.
+
+`Length Limit`: How long a span can be, smaller values will improve performance.
+
+`Random Offset`: The span limit is really obvious, to fix that you can randomly offset the spans.
+
+### Sort Settings
+
+`Sort By`: What value to sort the pixels by:
+* `Luminance`: This is the brightness of the pixel and will result in smooth gradient sorts.
+* `Saturation`: The saturation of the pixel, looks much chunkier than luminance.
+* `Hue`: The hue of the pixel, since hue is circular this will give cool outside -> in sorts.
+
+`Reverse Sorting`: Reverse the order of the sorting so minimum values will be placed where maximum values are and vice versa.
+
+`Gamma`: Gamma correct the sorted output to help differentiate sorted segments from the rest of the image.
+
+### Preprocessor definitions
+
+`AFX_DEBUG_MASK`: Visualize the contrast mask.
+
+`AFX_DEBUG_SPANS`: Visualize the spans colored by a hash of the thread that will be sorting the segment.
+
+`AFX_HORIZONTAL_SORT`: Set this to `1` in order to horizontally sort the image instead of vertically.
+
 ## AcerolaFXEnd
 
 This indicates the end of the AcerolaFX pipeline and is responsible for transferring the contents of the AcerolaFX buffer to the actual game's buffer.
