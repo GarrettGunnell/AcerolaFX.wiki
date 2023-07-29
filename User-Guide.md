@@ -731,6 +731,24 @@ A 'span' refers to a contiguous segment of the mask that will be sorted.
 
 `AFX_HORIZONTAL_SORT`: Set this to `1` in order to horizontally sort the image instead of vertically.
 
+## Halftone
+
+This is kind of like a comic book printing effect it separates cmyk and lets you offset it and optionally not print a color.
+
+### Variables
+
+Each color has the same settings and they all work the same:
+
+`Print`: Disable to not draw that color.
+
+`Dot Size`: The size of the dot pattern for that color.
+
+`Bias`: When we separate the cmyk from the rgb image, we compare the resulting cmyk value with the dot pattern value, and if it's greater than the threshold, we keep the color. To get more of a color on the screen you increase the bias, to reduce the strength of a color you reduce the bias.
+
+`Exponent`: After the bias is applied this exponent is applied (looks like `(color + bias) ^ exponent`). Since the value is between 0 to 1, the exponent will bring lower values down. An exponent less than 1 will bring lower values up, enabling you to maybe get flatter areas of color with the halftone.
+
+`Offset`: Positional offset of the color print. It's in terms of pixels, so an offset of 0,5 will offset 5 pixels to the right.
+
 ## AcerolaFXEnd
 
 This indicates the end of the AcerolaFX pipeline and is responsible for transferring the contents of the AcerolaFX buffer to the actual game's buffer.
