@@ -680,7 +680,26 @@ This effect can be used to swap out the color values of the image with your own 
 
 ### Variables
 
-The only variables are the colors to be swapped. `Color 1` is the color that maps to black in a grayscale image, and `Color 2` will map to the next color above black, and so on.
+`Manual Colors`:
+* The only variables are the colors to be swapped. `Color 1` is the color that maps to black in a grayscale image, and `Color 2` will map to the next color above black, and so on.
+
+`Generate Random Palette`: If you want to have the shader create colors for you.
+
+`Color Count`: How many colors in the palette, generally this should be equal to your `Dither` color count.
+
+`Seed`: The seed of the random number generator for the palette, change this to get a new palette.
+
+`Hue Mode`: How much of the color pie to use for your palette.
+
+`Hue Contrast`: How big of an increment across the color pie do you want to make for each color, a hue contrast of 0 would be a monochromatic palette.
+
+`Luminance`: The minimum/maximum starting value for the brightness of the palette.
+
+`Luminance Contrast`: The minimum/maximum step for increasing the luminance of each color in the palette. A luminance contrast of 0 means every color has the same brightness value.
+
+`Chroma`: The minimum/maximum starting value for the "saturation" of the palette.
+
+`Chroma Contrast`: The minimum/maximum step for increasing the chroma of each color in the palette. A chroma contrast of 0 means every color has the same saturation.
 
 ### Preprocessor Definitions
 
@@ -748,6 +767,22 @@ Each color has the same settings and they all work the same:
 `Exponent`: After the bias is applied this exponent is applied (looks like `(color + bias) ^ exponent`). Since the value is between 0 to 1, the exponent will bring lower values down. An exponent less than 1 will bring lower values up, enabling you to maybe get flatter areas of color with the halftone.
 
 `Offset`: Positional offset of the color print. It's in terms of pixels, so an offset of 0,5 will offset 5 pixels to the right.
+
+## Color Space Adjust
+
+This converts the current screen colors into a color space of your choosing that you can then make adjustments with before converting back to RGB. This shader should probably be clone-able, and I'll add that in a future update.
+
+### Variables
+
+Each color has the same settings and they all work the same:
+
+`Color Space`: Which color space to make adjustments with. All of these operate under the same logic: they let you hue shift, adjust saturation, and adjust brightness. Each one does it a bit differently. You probably want to use OKLCH.
+
+`H/A Add`: An additive modifier to the current hue of the image, or an adjustment to the A coordinate of OKLAB.
+
+`H/A Multiply`: A multiplicative modifier to the current hue of the image, or an adjustment to the A coordinate of OKLAB.
+
+You can intuit how the rest work.
 
 ## AcerolaFXEnd
 
