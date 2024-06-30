@@ -47,7 +47,8 @@ Once you select a preset, the visuals of the game should be much better (or not 
 
 ## Final Fantasy XIV: Dawntrail
 
-With the release of Dawntrail and the graphics update, Final Fantasy XIV's depth buffer is now reversed. In order for my shaders to work properly, you must change the global preprocessor definition RESHADE_DEPTH_INPUT_IS_REVERSED from 0 to 1 as shown below:
+With the release of Dawntrail and the graphics update, Final Fantasy XIV's depth buffer is now reversed. In order for my shaders to work properly, you must change the global preprocessor definition `RESHADE_DEPTH_INPUT_IS_REVERSED` from `0` to `1` as shown below:
+
 ![image](https://github.com/GarrettGunnell/AcerolaFX/assets/32238555/ecb4132d-a8be-4772-a237-737ab009d16c)
 
 
